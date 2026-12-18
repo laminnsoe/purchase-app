@@ -42,13 +42,22 @@ main{padding:16px 16px calc(160px + env(safe-area-inset-bottom));max-width:640px
 .fbk{position:fixed;inset:0;background:rgba(17,24,39,.35);z-index:9}
 .fmenu{display:flex;flex-direction:column;gap:10px;align-items:flex-end;position:relative;z-index:10}
 .fmenu button{min-height:52px;border:1px solid #E5E7EB;border-radius:999px;padding:0 20px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 2px 8px rgba(17,24,39,.15)}
+.top{align-items:flex-start}
+.nm{font-weight:700;font-size:17px;overflow-wrap:anywhere}.amtr{font-weight:800;font-size:18px;text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{display:inline-block;background:#F1F5F9;color:#334155;border-radius:999px;padding:2px 12px;font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.ic{display:flex;gap:8px;margin-left:auto}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid #E5E7EB;background:#F1F5F9;font-size:18px;padding:0;cursor:pointer}.ib.v{background:#EFF6FF;border-color:#DBEAFE}.ib.d{background:#FEF2F2;border-color:#FECACA}
+.tg{min-height:40px;border:1px solid #E5E7EB;background:#F1F5F9;color:#334155;border-radius:10px;font:inherit;font-size:13px;padding:0 12px;cursor:pointer}
+.warn{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA;border-radius:12px;padding:12px 14px;font-weight:700;margin-top:10px;overflow-wrap:anywhere}
+.kv{flex-wrap:wrap}.kv b{overflow-wrap:anywhere}
+.rp .kv2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:6px 0;border-bottom:1px solid #E5E7EB}.rp .kv2 b{text-align:right;overflow-wrap:anywhere}
 .lnk{background:none;border:0;color:#64748B;text-decoration:underline;font:inherit;min-height:48px}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.kpi>div{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px}.kpi small{display:block;color:#64748B;font-size:14px}.kpi b{font-size:18px;color:#111827;word-break:break-word}
 .rp{color:#111827;font-size:14px}.rp .rh{border-bottom:2px solid var(--pri);padding-bottom:10px;margin-bottom:14px}.rp .rt{font-size:22px;font-weight:700;color:var(--pri)}.rp .rs{color:#64748B;font-size:14px}
 .rp h4{margin:18px 0 6px;font-size:16px}.rp h5{margin:12px 0 6px;font-size:14px;color:#475569}
 .rp table{width:100%;border-collapse:collapse;font-size:13px}.rp th{background:#F1F5F9;color:#475569;text-align:left;padding:8px 6px;border-bottom:1px solid #CBD5E1}.rp td{padding:10px 6px;border-bottom:1px solid #E5E7EB;vertical-align:top;background:#fff}.rp tbody tr:nth-child(even) td{background:#F8FAFC}.rp .n{text-align:right;white-space:nowrap}.rp tr.sb td{font-weight:700;background:#F1F5F9}.rp tr.gt td{font-weight:700;border-top:2px solid #111827}
 .rp .vg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rp .vc{border:1px solid #E5E7EB;border-radius:8px;padding:8px}.rp .vc img{width:100%;max-height:320px;object-fit:contain;display:block}.rp .cap{font-size:13px;margin-top:6px}
-.rp .bal{background:#ECFDF5;color:#047857;border-radius:8px;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between;margin-top:10px}
+.rp .bal{background:#ECFDF5;color:#047857;border-radius:8px;padding:10px 12px;font-weight:700;margin-top:10px}.rp .bal div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:3px 0}.rp .bal span:last-child{margin-left:auto;text-align:right;overflow-wrap:anywhere}.rp .bal .fin{border-top:1px solid #A7F3D0;margin-top:4px;padding-top:8px;font-size:17px}
 .tw{overflow-x:auto}
 #pdfc{position:absolute;left:0;top:0;width:794px;background:#fff;z-index:1;padding:0}.pdfc .kpi{grid-template-columns:repeat(4,1fr)}
 #busy{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center}#busy div{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:24px;font-weight:700;font-size:18px}
@@ -72,7 +81,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 nav button{flex:1;min-height:56px;border:0;border-radius:12px;background:#fff;color:var(--slate);font:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
 nav button span{font-size:20px}nav button.on{color:#fff;background:var(--pri)}
 #sheet{position:fixed;inset:0;z-index:30}.bk{position:absolute;inset:0;background:rgba(15,23,42,.55)}
-.pn{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--bg);border-radius:12px 12px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.pn{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--bg);border-radius:12px 12px 0 0;padding:16px 16px calc(48px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
 .pn h2{margin:0 0 4px;font-size:20px}
 .ph{text-align:center;padding:40px 16px}.ph span{font-size:56px}
 .kv{display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);padding:8px 0;gap:12px}.kv b{text-align:right}
@@ -114,7 +123,7 @@ async function data(){
   return{A,E,R,t,s,r,bal:t-s-r};
 }
 const cards=d=>kpi(d.t,d.s,d.r,d.bal);
-const badge=a=>a.status==='Settled'?'<span class="badge" style="background:#F1F5F9;color:#475569">စာရင်းရှင်းပြီး</span>':'<span class="badge" style="background:#ECFDF5;color:#047857">သုံးနေဆဲ</span>';
+const badge=a=>(a.status==='Settled'||Math.abs(a.left)<0.5)?settledBadge:'<span class="badge" style="background:#EFF6FF;color:#1D4ED8">သုံးနေဆဲ</span>';
 const advLabel=a=>`${a.date} · ${esc(a.issuer)} · ${fmt(a.amount)}`;
 
 function nav(){
@@ -135,18 +144,9 @@ async function vHome(){
 }
 
 /* Advances */
-function advCard(a){
-  return `<div class="card"><div class="top"><span class="muted">📅 ${a.date}</span>${badge(a)}</div>
-  <div class="amt" style="color:var(--blue)">${fmt(a.amount)}</div>
-  <div>👤 ${esc(a.issuer)} · ${esc(a.payment_type)}</div>
-  <div class="muted">သုံးငွေ ${fmt(a.spent)} · ပြန်အပ်ငွေ ${fmt(a.refunded)}</div>
-  <div style="font-weight:700;color:var(--green);margin-bottom:10px">လက်ကျန် ${fmt(a.left)}</div>
-  <div class="row"><button class="btn blue" onclick="viewAdv(${a.id})">📄 ရှင်းတမ်း</button><button class="btn amber" onclick="advForm(${a.id})">✏️ ပြင်ရန်</button><button class="btn red" onclick="delAdv(${a.id})">🗑 ဖျက်ရန်</button></div>
-  <button class="btn gray" style="margin:10px 0 0" onclick="toggleAdv(${a.id})">${a.status==='Settled'?'🔄 ပြန်ဖွင့်ရန်':'✅ စာရင်းရှင်းပြီး ပြောင်းရန်'}</button></div>`;
-}
 async function vAdv(){
   const d=await data(),open=d.A.filter(a=>a.status!=='Settled'),done=d.A.filter(a=>a.status==='Settled');
-  return `<button class="add blue" onclick="advForm()">+ စာရင်းအသစ်ထည့်ရန်</button><h3>သုံးနေဆဲ (${open.length})</h3>`+(open.length?open.map(advCard).join(''):'<div class="card muted">စာရင်း မရှိသေးပါ။</div>')+
+  return `<button class="add blue" onclick="advForm()">+ စာရင်းအသစ်ထည့်ရန်</button><h3>ထုတ်ငွေစာရင်း - သုံးနေဆဲ (${open.length})</h3>`+(open.length?open.map(advCard).join(''):'<div class="card muted">စာရင်း မရှိသေးပါ။</div>')+
   `<button class="btn gray" onclick="showSettled=!showSettled;render()">${showSettled?'🙈 စာရင်းရှင်းပြီး ဖျောက်ရန်':'👁 စာရင်းရှင်းပြီး ပြရန်'} (${done.length})</button>`+(showSettled?done.map(advCard).join(''):'');
 }
 async function toggleAdv(id){const a=await db.advances.get(id);await db.advances.update(id,{status:a.status==='Settled'?'Open':'Settled'});render()}
@@ -177,18 +177,6 @@ async function saveAdv(id){
 }
 
 /* Refunds */
-async function vRef(){
-  const d=await data(),A=Object.fromEntries(d.A.map(a=>[a.id,a]));
-  return cards(d)+`<button class="add purple" onclick="refForm()">+ စာရင်းအသစ်ထည့်ရန်</button>`+(d.R.length?d.R.map(r=>`<div class="card"><div class="top"><span class="muted">📅 ${r.date}</span><span class="badge" style="background:#F5F3FF;color:#6D28D9">ပြန်အပ်ငွေ</span></div>
-  <div class="amt" style="color:var(--purple)">${fmt(r.amount)}</div><div>👤 ${esc(r.receiver)}</div>
-  <div class="muted" style="margin-bottom:10px">${A[r.advance_id]?advLabel(A[r.advance_id]):''}${r.note?'<br>📝 '+esc(r.note):''}</div>
-  <div class="row"><button class="btn blue" onclick="viewRef(${r.id})">👁 ကြည့်ရန်</button><button class="btn amber" onclick="refForm(${r.id})">✏️ ပြင်ရန်</button><button class="btn red" onclick="delRef(${r.id})">🗑 ဖျက်ရန်</button></div></div>`).join(''):'<div class="card muted">ပြန်အပ်ငွေ စာရင်း မရှိသေးပါ။</div>');
-}
-async function viewRef(id){
-  const r=await db.refunds.get(id),a=await db.advances.get(r.advance_id);
-  const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
-  sheet('ပြန်အပ်ငွေ အသေးစိတ်',`<div class="card">${kv('ရက်စွဲ',r.date)}${kv('ပြန်အပ်ငွေ ပမာဏ',fmt(r.amount))}${kv('လက်ခံသူ',esc(r.receiver))}${kv('သက်ဆိုင်ရာ ထုတ်ငွေ',a?advLabel(a):'-')}${kv('မှတ်ချက်',esc(r.note)||'-')}</div><button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
-}
 async function delRef(id){if(!confirm('ဤစာရင်းကို ဖျက်ရန် သေချာပါသလား?'))return;await db.refunds.delete(id);render()}
 async function refForm(id){
   const r=id?await db.refunds.get(id):{date:today(),advance_id:null,amount:'',receiver:'',note:''},d=await data();
@@ -243,15 +231,6 @@ const srcName=e=>e.payment_source==='Advance'?'💵 ထုတ်ငွေမှ'
 const byDate=(x,y)=>(y.date||'').localeCompare(x.date||'')||y.id-x.id;
 const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
 
-const expCard=e=>`<div class="card"><div class="top"><span class="muted">📅 ${e.date}</span><span class="badge" style="background:#FFF7ED;color:#C2410C">${srcName(e)}</span></div>
-<div class="amt" style="color:var(--amber)">${fmt(e.total_amount)}</div><div>🏪 ${esc(e.shop_name)}</div>
-<div class="muted" style="margin-bottom:10px">📍 ${esc(e.location)}${e.category?' · 🏷 '+esc(e.category):''}</div>
-<div class="row"><button class="btn blue" onclick="viewExp(${e.id})">👁 ကြည့်ရန်</button><button class="btn amber" onclick="expForm(${e.id})">✏️ ပြင်ရန်</button><button class="btn red" onclick="delExp(${e.id})">🗑 ဖျက်ရန်</button></div></div>`;
-
-async function vExp(){
-  const d=await data(),E=[...d.E].sort(byDate);
-  return `<button class="add amber" onclick="expForm()">+ စာရင်းအသစ်ထည့်ရန်</button>`+(E.length?E.map(expCard).join(''):'<div class="card muted">သုံးငွေ စာရင်း မရှိသေးပါ။</div>');
-}
 
 /* Image */
 async function compress(f){
@@ -336,7 +315,6 @@ async function saveExp(id){
   const items=ex.items.filter(i=>i.item_name.trim()||+i.price).map(i=>({item_name:i.item_name.trim(),qty:+i.qty||0,unit:(i.unit||'').trim(),price:+i.price||0,subtotal:(+i.qty||0)*(+i.price||0)}));
   if(!items.length)return alert('ဝယ်ယူသော ပစ္စည်း အနည်းဆုံး တစ်ခု ထည့်ပါ');
   const total=items.reduce((s,i)=>s+i.subtotal,0);
-  if(!pill&&total>+sel.selectedOptions[0].dataset.left&&!confirm('ကျသင့်ငွေသည် ထုတ်ငွေ လက်ကျန်ထက် များနေပါသည်။ ဆက်သိမ်းမလား?'))return;
   const o={advance_id:pill?null:+sel.value,payment_source:pill?pill.dataset.v:'Advance',location,date:$('#e_date').value||today(),shop_name:shop,category:$('#e_cat').value.trim(),voucher_image:ex.img,total_amount:total,note:$('#e_note').value.trim()};
   await db.transaction('rw',db.expenses,db.expense_items,async()=>{
     let eid=id;
@@ -344,6 +322,7 @@ async function saveExp(id){
     await db.expense_items.bulkAdd(items.map(i=>({...i,expense_id:eid})));
   });
   closeSheet();render();
+  if(o.advance_id){const d=await data(),a=d.A.find(x=>x.id===o.advance_id);if(a&&a.spent>a.amount)sheet('သတိပေးချက်',overBanner(a)+'<button class="btn blue" style="margin-top:12px" onclick="closeSheet()">ရပါပြီ</button>')}
 }
 async function delExp(id){
   if(!confirm('ဤစာရင်းကို ဖျက်ရန် သေချာပါသလား?'))return;
@@ -351,12 +330,6 @@ async function delExp(id){
   render();
 }
 const itemTable=its=>its.map(i=>`<div class="kv"><span>${esc(i.item_name)}<br><small class="muted">${num(i.qty)} ${esc(i.unit)} × ${num(i.price)}</small></span><b>${num(i.subtotal)}</b></div>`).join('');
-async function viewExp(id){
-  const e=await db.expenses.get(id),its=await db.expense_items.where('expense_id').equals(id).toArray(),a=e.advance_id?await db.advances.get(e.advance_id):null;
-  sheet('သုံးငွေ အသေးစိတ်',`<div class="card">${kv('ရက်စွဲ',e.date)}${kv('ဆိုင်အမည်',esc(e.shop_name))}${kv('အသုံးပြုမည့်နေရာ',esc(e.location))}${kv('အုပ်စု',esc(e.category)||'-')}${kv('ငွေပေးချေမှု',srcName(e)+(a?'<br>'+advLabel(a):''))}${kv('မှတ်ချက်',esc(e.note)||'-')}</div>
-  <h3>ဝယ်ယူသော ပစ္စည်းစာရင်း</h3><div class="card">${itemTable(its)}${kv('ကျသင့်ငွေ စုစုပေါင်း',`<span style="color:var(--amber);font-size:20px">${fmt(e.total_amount)}</span>`)}</div>`+
-  (e.voucher_image?`<h3>Voucher</h3><img src="${URL.createObjectURL(e.voucher_image)}" style="width:100%;border-radius:12px" onclick="zoom(this.src)"><p class="muted">ပုံကို နှိပ်ပြီး ချဲ့ကြည့်နိုင်ပါသည်</p>`:'')+`<button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
-}
 
 /* Settlement statement */
 
@@ -496,20 +469,6 @@ const exBtns=()=>`<div class="row ex" style="margin:12px 0"><button class="btn b
 const busy=t=>{let b=$('#busy');if(!t){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='busy';document.body.appendChild(b)}b.innerHTML=`<div>⏳ ${t}</div>`};
 
 /* Report / statement document (used on screen and for PDF) */
-async function docHTML(){
-  const {A,E,R,k,sub,title}=xc,by=await itemsBy(E),tw=h=>`<div class="tw">${h}</div>`;
-  const expT=l=>tw(`<table><thead><tr><th>ရက်စွဲ</th><th>ဆိုင်</th><th>ပစ္စည်း</th><th class="n">အရေအတွက်</th><th class="n">နှုန်း</th><th class="n">ကျသင့်ငွေ</th></tr></thead><tbody>`+l.map(e=>(by[e.id]||[]).map((i,j)=>`<tr class="blk"><td>${j?'':e.date}</td><td>${j?'':esc(e.shop_name)}</td><td>${esc(i.item_name)}</td><td class="n">${num(i.qty)} ${esc(i.unit)}</td><td class="n">${num(i.price)}</td><td class="n">${num(i.subtotal)}</td></tr>`).join('')+`<tr class="blk sb"><td colspan="5" class="n">ဘောက်ချာ စုစုပေါင်း</td><td class="n">${num(e.total_amount)}</td></tr>`).join('')+`<tr class="blk gt"><td colspan="5" class="n">သုံးငွေ စုစုပေါင်း</td><td class="n">${num(l.reduce((s,e)=>s+(+e.total_amount||0),0))}</td></tr></tbody></table>`);
-  const refT=l=>l.length?tw(`<table><thead><tr><th>ရက်စွဲ</th><th>လက်ခံသူ</th><th>မှတ်ချက်</th><th class="n">ပမာဏ</th></tr></thead><tbody>`+l.map(r=>`<tr class="blk"><td>${r.date}</td><td>${esc(r.receiver)}</td><td>${esc(r.note)}</td><td class="n">${num(r.amount)}</td></tr>`).join('')+`<tr class="blk gt"><td colspan="3" class="n">ပြန်အပ်ငွေ စုစုပေါင်း</td><td class="n">${num(l.reduce((s,r)=>s+(+r.amount||0),0))}</td></tr></tbody></table>`):'<div class="rs">မရှိပါ။</div>';
-  const vc=l=>{const v=l.filter(e=>e.voucher_image);return v.length?`<h5 class="blk">🧾 Voucher ပုံများ</h5><div class="vg">`+v.map(e=>`<div class="blk vc"><img src="${URL.createObjectURL(e.voucher_image)}"><div class="cap">ဆိုင်အမည် - <b>${esc(e.shop_name)}</b><br>ရက်စွဲ - ${e.date}<br>ကျသင့်ငွေ - ${fmt(e.total_amount)}</div></div>`).join('')+'</div>':''};
-  let h=`<div class="rp"><div class="blk rh"><div class="rs" style="font-weight:700">အဝယ်တော်</div><div class="rt">${title||'ထုတ်ငွေအလိုက် စာရင်းရှင်းတမ်း'}</div><div class="rs">${esc(sub)}</div><div class="rs">ထုတ်ယူသည့်ရက် - ${today()}</div></div><div class="blk">${kpi(...k)}</div>`;
-  for(const a of A){
-    const ee=E.filter(e=>e.advance_id===a.id),rr=R.filter(r=>r.advance_id===a.id);
-    h+=`<h4 class="blk">💵 ${a.date} · ${esc(a.issuer)} · ${esc(a.payment_type)} · ${a.status==='Settled'?'စာရင်းရှင်းပြီး':'သုံးနေဆဲ'}</h4>`+(A.length>1?`<div class="rs blk">ထုတ်ငွေ ${fmt(a.amount)} · သုံးငွေ ${fmt(a.spent)} · ပြန်အပ်ငွေ ${fmt(a.refunded)}</div>`:'')+`<h5 class="blk">🛒 သုံးငွေ စာရင်း</h5>${ee.length?expT(ee):'<div class="rs">မရှိပါ။</div>'}<h5 class="blk">↩️ ပြန်အပ်ငွေ</h5>${refT(rr)}<div class="bal blk"><span>လက်ကျန်ငွေ</span><span>${fmt(a.left)}</span></div>${vc(ee)}`;
-  }
-  const free=E.filter(e=>!e.advance_id);
-  if(free.length)h+=`<h4 class="blk">ထုတ်ငွေ မပါသော သုံးငွေများ</h4>${expT(free)}${vc(free)}`;
-  return h+'</div>';
-}
 
 /* Real PDF file: html2canvas + jsPDF */
 let lastPdf=null;
@@ -517,7 +476,7 @@ async function exportPDF(){
   if(!window.html2canvas||!window.jspdf)return alert('PDF ပြုလုပ်ရန် အင်တာနက်ဖြင့် အက်ပ်ကို တစ်ကြိမ် ဖွင့်ပေးပါ');
   busy('PDF ဖိုင် ပြုလုပ်နေပါသည်...');let c;
   try{
-    const W=794;c=document.createElement('div');c.id='pdfc';c.className='pdfc';c.innerHTML=await docHTML();document.body.appendChild(c);
+    const W=794;c=document.createElement('div');c.id='pdfc';c.className='pdfc';c.innerHTML=await docHTML(true);document.body.appendChild(c);
     await document.fonts.load('16px Pyidaungsu');await document.fonts.ready;
     await Promise.all([...c.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
     const r0=c.getBoundingClientRect(),H=c.scrollHeight,top=r0.top+scrollY,left=r0.left+scrollX;
@@ -544,20 +503,79 @@ async function sharePdf(){try{await navigator.share({files:[lastPdf],title:'စ�
 function dlPdf(){const a=document.createElement('a');a.href=URL.createObjectURL(lastPdf);a.download=lastPdf.name;document.body.appendChild(a);a.click();a.remove()}
 async function printFallback(){
   let p=$('#pa');if(!p){p=document.createElement('div');p.id='pa';document.body.appendChild(p)}
-  p.innerHTML=await docHTML();await Promise.all([...p.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));window.print();
+  p.innerHTML=await docHTML(true);await Promise.all([...p.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));window.print();
 }
 
 /* Statement screen */
-async function viewAdv(id){
-  const d=await data(),a=d.A.find(x=>x.id===id),E=d.E.filter(e=>e.advance_id===id).sort(byDate),R=d.R.filter(r=>r.advance_id===id);
-  xc={A:[a],E,R,k:[a.amount,a.spent,a.refunded,a.left],sub:`ထုတ်ငွေ - ${a.date} · ${a.issuer} (${a.payment_type})`};
-  sheet('ထုတ်ငွေအလိုက် စာရင်းရှင်းတမ်း',await docHTML()+exBtns()+`<button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
-}
 
 /* Reports screen */
 const rpText=()=>({day:rp.d,month:rp.m,year:rp.y,custom:(rp.from||'…')+' → '+(rp.to||'…')}[rp.mode])+(rp.loc?' · '+rp.loc:'')+(rp.cat?' · '+rp.cat:'');
+
+/* ===== Step 5: card lists, icon actions, voucher count, refund context, overspend alert ===== */
+const settledBadge='<span class="badge" style="background:#ECFDF5;color:#047857">✅ စာရင်းရှင်းပြီး</span>';
+const isZero=a=>Math.abs(a.left)<0.5;
+const vcount=E=>E.filter(e=>e.voucher_image).length;
+const vchip=n=>`<div class="chips blk"><span class="chip">🧾 ဘောင်ချာ စုစုပေါင်း: ${n} ရွက်</span></div>`;
+const overBanner=a=>a&&a.spent>a.amount?`<div class="warn blk">ငွေပမာဏ ${num(a.spent-a.amount)} အား စိုက်ထုတ် အသုံးပြုထားပါသည်။</div>`:'';
+const topC=(name,date,amt,c)=>`<div class="top"><div><div class="nm">${name}</div><div class="muted">📅 ${date}</div></div><div class="amtr" style="color:${c}">${fmt(amt)}</div></div>`;
+const acts=(v,e,d)=>`<div class="ic"><button class="ib v" title="ကြည့်ရန်" aria-label="ကြည့်ရန်" onclick="${v}">👁</button><button class="ib" title="ပြင်ရန်" aria-label="ပြင်ရန်" onclick="${e}">✏️</button><button class="ib d" title="ဖျက်ရန်" aria-label="ဖျက်ရန်" onclick="${d}">🗑</button></div>`;
+
+function advCard(a){
+  return `<div class="card">${topC(esc(a.issuer),a.date,a.amount,'#1D4ED8')}<div class="chips">${badge(a)}<span class="chip">${esc(a.payment_type)}</span></div>
+  ${kv('သုံးငွေ',fmt(a.spent))}${kv('ပြန်အပ်ငွေ',fmt(a.refunded))}${kv('လက်ကျန်ငွေ',`<span style="color:#047857">${fmt(a.left)}</span>`)}${overBanner(a)}
+  <div class="foot"><button class="tg" onclick="toggleAdv(${a.id})">${a.status==='Settled'?'🔄 ပြန်ဖွင့်ရန်':'✅ စာရင်းရှင်းပြီး ပြောင်းရန်'}</button>${acts(`viewAdv(${a.id})`,`advForm(${a.id})`,`delAdv(${a.id})`)}</div></div>`;
+}
+const expCard=e=>`<div class="card">${topC(esc(e.shop_name),e.date,e.total_amount,'#C2410C')}<div class="chips"><span class="badge" style="background:#FFF7ED;color:#C2410C">${srcName(e)}</span>${e.category?`<span class="chip">🏷 ${esc(e.category)}</span>`:''}<span class="chip">📍 ${esc(e.location)}</span>${e.voucher_image?'<span class="chip">🧾</span>':''}</div>
+<div class="foot"><span></span>${acts(`viewExp(${e.id})`,`expForm(${e.id})`,`delExp(${e.id})`)}</div></div>`;
+const refCard=(r,a)=>`<div class="card">${topC(esc(r.receiver),r.date,r.amount,'#6D28D9')}${a?`<div class="chips"><span class="chip">💵 ${esc(a.issuer)} · ${a.date}</span>${isZero(a)?settledBadge:''}</div>${kv('ထုတ်ငွေ',fmt(a.amount))}${kv('သုံးငွေ',fmt(a.spent))}${kv('ပြန်အပ်ငွေ',fmt(a.refunded))}${overBanner(a)}`:''}${r.note?`<div class="muted" style="margin-top:6px">📝 ${esc(r.note)}</div>`:''}
+<div class="foot"><span></span>${acts(`viewRef(${r.id})`,`refForm(${r.id})`,`delRef(${r.id})`)}</div></div>`;
+
+async function vExp(){
+  const d=await data(),E=[...d.E].sort(byDate),tot=E.reduce((s,e)=>s+(+e.total_amount||0),0);
+  return `<button class="add amber" onclick="expForm()">+ စာရင်းအသစ်ထည့်ရန်</button><div class="card"><div class="muted">သုံးငွေ စုစုပေါင်း</div><div class="amtr" style="color:#C2410C;text-align:left">${fmt(tot)}</div>${vchip(vcount(E))}</div><h3>သုံးငွေစာရင်း</h3>`+(E.length?E.map(expCard).join(''):'<div class="card muted">သုံးငွေ စာရင်း မရှိသေးပါ။</div>');
+}
+async function vRef(){
+  const d=await data(),A=Object.fromEntries(d.A.map(a=>[a.id,a]));
+  return cards(d)+`<button class="add purple" onclick="refForm()">+ စာရင်းအသစ်ထည့်ရန်</button><h3>ပြန်အပ်ငွေစာရင်း</h3>`+(d.R.length?d.R.map(r=>refCard(r,A[r.advance_id])).join(''):'<div class="card muted">ပြန်အပ်ငွေ စာရင်း မရှိသေးပါ။</div>');
+}
+async function viewRef(id){
+  const r=await db.refunds.get(id),d=await data(),a=d.A.find(x=>x.id===r.advance_id);
+  sheet('ပြန်အပ်ငွေ အသေးစိတ်',`<div class="card">${kv('ရက်စွဲ',r.date)}${kv('ပြန်အပ်ငွေ ပမာဏ',fmt(r.amount))}${kv('လက်ခံသူ',esc(r.receiver))}${kv('မှတ်ချက်',esc(r.note)||'-')}</div>`+
+  (a?`<h3>ချိတ်ဆက်ထားသော ထုတ်ငွေ - ${a.date} · ${esc(a.issuer)}</h3><div class="card">${kv('ထုတ်ငွေ',fmt(a.amount))}${kv('သုံးငွေ',fmt(a.spent))}${kv('ပြန်အပ်ငွေ',fmt(a.refunded))}${kv('လက်ကျန်ငွေ',fmt(a.left))}${isZero(a)?'<div style="margin-top:10px">'+settledBadge+'</div>':''}</div>${overBanner(a)}`:'')+`<button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
+}
+async function viewExp(id){
+  const e=await db.expenses.get(id),its=await db.expense_items.where('expense_id').equals(id).toArray(),d=await data(),a=e.advance_id?d.A.find(x=>x.id===e.advance_id):null;
+  sheet('သုံးငွေ အသေးစိတ်',`<div class="card">${kv('ရက်စွဲ',e.date)}${kv('ဆိုင်အမည်',esc(e.shop_name))}${kv('အသုံးပြုမည့်နေရာ',esc(e.location))}${kv('အုပ်စု',esc(e.category)||'-')}${kv('ငွေပေးချေမှု',srcName(e)+(a?'<br>'+advLabel(a):''))}${kv('မှတ်ချက်',esc(e.note)||'-')}</div>${overBanner(a)}
+  <h3>ဝယ်ယူသော ပစ္စည်းစာရင်း</h3><div class="card">${itemTable(its)}${kv('ကျသင့်ငွေ စုစုပေါင်း',`<span style="color:#C2410C;font-size:20px">${fmt(e.total_amount)}</span>`)}</div>`+
+  (e.voucher_image?`<h3>Voucher</h3><img src="${URL.createObjectURL(e.voucher_image)}" style="width:100%;border-radius:12px" onclick="zoom(this.src)"><p class="muted">ပုံကို နှိပ်ပြီး ချဲ့ကြည့်နိုင်ပါသည်</p>`:'')+`<button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
+}
+
+/* Statement / report document */
+async function docHTML(pdf){
+  const {A,E,R,k,sub,title,single}=xc,by=await itemsBy(E),tw=h=>`<div class="tw">${h}</div>`;
+  const expT=l=>tw(`<table><thead><tr><th>ရက်စွဲ</th><th>ဆိုင်</th><th>ပစ္စည်း</th><th class="n">အရေအတွက်</th><th class="n">နှုန်း</th><th class="n">ကျသင့်ငွေ</th></tr></thead><tbody>`+l.map(e=>(by[e.id]||[]).map((i,j)=>`<tr class="blk"><td>${j?'':e.date}</td><td>${j?'':esc(e.shop_name)}</td><td>${esc(i.item_name)}</td><td class="n">${num(i.qty)} ${esc(i.unit)}</td><td class="n">${num(i.price)}</td><td class="n">${num(i.subtotal)}</td></tr>`).join('')+`<tr class="blk sb"><td colspan="5" class="n">ဘောက်ချာ စုစုပေါင်း</td><td class="n">${num(e.total_amount)}</td></tr>`).join('')+`<tr class="blk gt"><td colspan="5" class="n">သုံးငွေ စုစုပေါင်း</td><td class="n">${num(l.reduce((s,e)=>s+(+e.total_amount||0),0))}</td></tr></tbody></table>`);
+  const refT=l=>l.length?tw(`<table><thead><tr><th>ရက်စွဲ</th><th>လက်ခံသူ</th><th>မှတ်ချက်</th><th class="n">ပမာဏ</th></tr></thead><tbody>`+l.map(r=>`<tr class="blk"><td>${r.date}</td><td>${esc(r.receiver)}</td><td>${esc(r.note)}</td><td class="n">${num(r.amount)}</td></tr>`).join('')+`<tr class="blk gt"><td colspan="3" class="n">ပြန်အပ်ငွေ စုစုပေါင်း</td><td class="n">${num(l.reduce((s,r)=>s+(+r.amount||0),0))}</td></tr></tbody></table>`):'<div class="rs">မရှိပါ။</div>';
+  const vc=l=>{const v=l.filter(e=>e.voucher_image);return v.length?`<h5 class="blk">🧾 Voucher ပုံများ</h5><div class="vg">`+v.map(e=>`<div class="blk vc"><img src="${URL.createObjectURL(e.voucher_image)}"><div class="cap">ဆိုင်အမည် - <b>${esc(e.shop_name)}</b><br>ရက်စွဲ - ${e.date}<br>ကျသင့်ငွေ - ${fmt(e.total_amount)}</div></div>`).join('')+'</div>':''};
+  const bal=a=>`<div class="bal blk"><div><span>ထုတ်ငွေ</span><span>${fmt(a.amount)}</span></div><div><span>သုံးငွေ</span><span>${fmt(a.spent)}</span></div><div><span>ပြန်အပ်ငွေ</span><span>${fmt(a.refunded)}</span></div><div class="fin"><span>လက်ကျန်ငွေ</span><span>${fmt(a.left)}</span></div></div>${overBanner(a)}`;
+  const m=(l,v)=>`<div class="kv2"><span>${l}</span><b>${v}</b></div>`;
+  let h=`<div class="rp"><div class="blk rh">`+(single?(pdf?'<div class="rt">ထုတ်ငွေအလိုက် စာရင်းရှင်းတမ်း</div>':'')+m('ထုတ်ယူသည့်ရက်',A[0].date)+m('ထုတ်ပေးသူ အမည်',esc(A[0].issuer))+m('ငွေထုတ်ယူမှု အမျိုးအစား',esc(A[0].payment_type)):`<div class="rs" style="font-weight:700">အဝယ်တော်</div><div class="rt">${title}</div><div class="rs">${esc(sub)}</div><div class="rs">ပြုလုပ်သည့်ရက် - ${today()}</div>`)+`</div><div class="blk">${kpi(...k)}</div>${vchip(vcount(E))}`;
+  for(const a of A){
+    const ee=E.filter(e=>e.advance_id===a.id),rr=R.filter(r=>r.advance_id===a.id);
+    h+=(single?'':`<h4 class="blk">💵 ${a.date} · ${esc(a.issuer)} · ${esc(a.payment_type)}</h4>`)+`<h5 class="blk">🛒 သုံးငွေ စာရင်း</h5>${ee.length?expT(ee):'<div class="rs">မရှိပါ။</div>'}<h5 class="blk">↩️ ပြန်အပ်ငွေ</h5>${refT(rr)}${vc(ee)}${bal(a)}`;
+  }
+  const free=E.filter(e=>!e.advance_id);
+  if(free.length)h+=`<h4 class="blk">ထုတ်ငွေ မပါသော သုံးငွေများ</h4>${expT(free)}${vc(free)}`;
+  return h+'</div>';
+}
+async function viewAdv(id){
+  const d=await data(),a=d.A.find(x=>x.id===id),E=d.E.filter(e=>e.advance_id===id).sort(byDate),R=d.R.filter(r=>r.advance_id===id);
+  xc={A:[a],E,R,k:[a.amount,a.spent,a.refunded,a.left],single:true};
+  sheet('ထုတ်ငွေအလိုက် စာရင်းရှင်းတမ်း',await docHTML()+exBtns()+`<button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
+}
+
+/* Reports */
 async function vRep(){
-  const d=await data(),[f,t]=rpRange(),inr=x=>x.date>=f&&x.date<=t;
+  const d=await data(),[f,t]=rpRange(),inr=x=>x.date>=f&&x.date<=t,Am=Object.fromEntries(d.A.map(a=>[a.id,a]));
   const locs=[...new Set(d.E.map(e=>e.location).filter(Boolean))],cats=[...new Set(d.E.map(e=>e.category).filter(Boolean))];
   const E=d.E.filter(e=>inr(e)&&(!rp.loc||e.location===rp.loc)&&(!rp.cat||e.category===rp.cat)).sort(byDate),A=d.A.filter(inr),R=d.R.filter(inr);
   const sum=(x,k)=>x.reduce((s,i)=>s+(+i[k]||0),0),T=sum(A,'amount'),S=sum(E,'total_amount'),SA=sum(E.filter(e=>e.advance_id),'total_amount'),RF=sum(R,'amount');
@@ -565,14 +583,11 @@ async function vRep(){
   const mode=[['day','ရက်အလိုက်'],['month','လအလိုက်'],['year','နှစ်အလိုက်'],['custom','စိတ်ကြိုက်ရက်စွဲ']].map(([k,n])=>`<button class="pill${rp.mode===k?' on':''}" onclick="rpSet('mode','${k}')">${n}</button>`).join('');
   const pk={day:`<input type="date" value="${rp.d}" onchange="rpSet('d',this.value)">`,month:`<input type="month" value="${rp.m}" onchange="rpSet('m',this.value)">`,year:`<input type="number" value="${rp.y}" onchange="rpSet('y',this.value)">`,custom:`<div class="row"><input type="date" value="${rp.from}" onchange="rpSet('from',this.value)"><input type="date" value="${rp.to}" onchange="rpSet('to',this.value)"></div>`}[rp.mode];
   const sl=(k,arr,n)=>`<label>${n}</label><select onchange="rpSet('${k}',this.value)"><option value="">အားလုံး</option>${arr.map(x=>`<option${rp[k]===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
-  const tb=(head,rows)=>`<div class="card tw rp"><table><thead><tr>${head}</tr></thead><tbody>${rows||'<tr><td colspan="4">မရှိပါ။</td></tr>'}</tbody></table></div>`;
-  return `<div class="card rp"><div class="rs" style="font-weight:700">အဝယ်တော်</div><div class="rt">အစီရင်ခံစာ</div><div class="rs">ကာလ - ${esc(rpText())}</div><div class="rs">ထုတ်ယူသည့်ရက် - ${today()}</div></div>`+kpi(T,S,RF,T-SA-RF)+
+  const none='<div class="card muted">မရှိပါ။</div>';
+  return `<div class="card rp"><div class="rs" style="font-weight:700">အဝယ်တော်</div><div class="rt">အစီရင်ခံစာ</div><div class="rs">ကာလ - ${esc(rpText())}</div><div class="rs">ပြုလုပ်သည့်ရက် - ${today()}</div></div>`+kpi(T,S,RF,T-SA-RF)+vchip(vcount(E))+
   (S>SA?`<p class="muted">ကိုယ်ပိုင်စိုက်ငွေ/ဆိုင်အကြွေး ${fmt(S-SA)} ပါဝင်ပါသည် (လက်ကျန်ငွေတွင် မနုတ်ပါ)</p>`:'')+
   `<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${mode}</div><div style="margin-top:12px">${pk}</div>${sl('loc',locs,'အသုံးပြုမည့်နေရာ')}${sl('cat',cats,'အုပ်စု')}</div>${exBtns()}
-  <h3>💵 ထုတ်ငွေများ (${A.length})</h3><p class="muted" style="margin:0 0 8px">အတန်းကို နှိပ်၍ စာရင်းရှင်းတမ်း ကြည့်ပါ</p>`+
-  tb('<th>ရက်စွဲ</th><th>ငွေထုတ်ပေးသူ</th><th class="n">ထုတ်ငွေ</th><th class="n">လက်ကျန်</th>',A.map(a=>`<tr onclick="viewAdv(${a.id})"><td>${a.date}</td><td>${esc(a.issuer)}</td><td class="n">${num(a.amount)}</td><td class="n">${num(a.left)}</td></tr>`).join(''))+
-  `<h3>🛒 သုံးငွေများ (${E.length})</h3>`+
-  tb('<th>ရက်စွဲ</th><th>ဆိုင်</th><th>နေရာ</th><th class="n">ကျသင့်ငွေ</th>',E.map(e=>`<tr onclick="viewExp(${e.id})"><td>${e.date}</td><td>${esc(e.shop_name)}</td><td>${esc(e.location)}</td><td class="n">${num(e.total_amount)}</td></tr>`).join(''));
+  <h3>ထုတ်ငွေစာရင်း (${A.length})</h3>`+(A.map(advCard).join('')||none)+`<h3>သုံးငွေစာရင်း (${E.length})</h3>`+(E.map(expCard).join('')||none)+`<h3>ပြန်အပ်ငွေစာရင်း (${R.length})</h3>`+(R.map(r=>refCard(r,Am[r.advance_id])).join('')||none);
 }
 
 /* FAB */
