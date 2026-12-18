@@ -2,12 +2,12 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<title>ဝယ်ယူရေး စာရင်း</title>
+<title>အဝယ်တော်</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1E40AF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ဝယ်ယူရေး">
+<meta name="apple-mobile-web-app-title" content="အဝယ်တော်">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -119,7 +119,7 @@ const advLabel=a=>`${a.date} · ${esc(a.issuer)} · ${fmt(a.amount)}`;
 
 function nav(){
   $('#nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
-  $('#hd').textContent=(TABS.find(t=>t[0]===tab)||[0,0,'ဆက်တင်'])[2];
+  $('#hd').textContent=tab==='home'?'အဝယ်တော်':(TABS.find(t=>t[0]===tab)||[0,0,'ဆက်တင်'])[2];
 }
 function go(t){tab=t;render();scrollTo(0,0)}
 async function render(){
@@ -501,7 +501,7 @@ async function docHTML(){
   const expT=l=>tw(`<table><thead><tr><th>ရက်စွဲ</th><th>ဆိုင်</th><th>ပစ္စည်း</th><th class="n">အရေအတွက်</th><th class="n">နှုန်း</th><th class="n">ကျသင့်ငွေ</th></tr></thead><tbody>`+l.map(e=>(by[e.id]||[]).map((i,j)=>`<tr class="blk"><td>${j?'':e.date}</td><td>${j?'':esc(e.shop_name)}</td><td>${esc(i.item_name)}</td><td class="n">${num(i.qty)} ${esc(i.unit)}</td><td class="n">${num(i.price)}</td><td class="n">${num(i.subtotal)}</td></tr>`).join('')+`<tr class="blk sb"><td colspan="5" class="n">ဘောက်ချာ စုစုပေါင်း</td><td class="n">${num(e.total_amount)}</td></tr>`).join('')+`<tr class="blk gt"><td colspan="5" class="n">သုံးငွေ စုစုပေါင်း</td><td class="n">${num(l.reduce((s,e)=>s+(+e.total_amount||0),0))}</td></tr></tbody></table>`);
   const refT=l=>l.length?tw(`<table><thead><tr><th>ရက်စွဲ</th><th>လက်ခံသူ</th><th>မှတ်ချက်</th><th class="n">ပမာဏ</th></tr></thead><tbody>`+l.map(r=>`<tr class="blk"><td>${r.date}</td><td>${esc(r.receiver)}</td><td>${esc(r.note)}</td><td class="n">${num(r.amount)}</td></tr>`).join('')+`<tr class="blk gt"><td colspan="3" class="n">ပြန်အပ်ငွေ စုစုပေါင်း</td><td class="n">${num(l.reduce((s,r)=>s+(+r.amount||0),0))}</td></tr></tbody></table>`):'<div class="rs">မရှိပါ။</div>';
   const vc=l=>{const v=l.filter(e=>e.voucher_image);return v.length?`<h5 class="blk">🧾 Voucher ပုံများ</h5><div class="vg">`+v.map(e=>`<div class="blk vc"><img src="${URL.createObjectURL(e.voucher_image)}"><div class="cap">ဆိုင်အမည် - <b>${esc(e.shop_name)}</b><br>ရက်စွဲ - ${e.date}<br>ကျသင့်ငွေ - ${fmt(e.total_amount)}</div></div>`).join('')+'</div>':''};
-  let h=`<div class="rp"><div class="blk rh"><div class="rt">${title||'ထုတ်ငွေအလိုက် စာရင်းရှင်းတမ်း'}</div><div class="rs">${esc(sub)}</div><div class="rs">ထုတ်ယူသည့်ရက် - ${today()}</div></div><div class="blk">${kpi(...k)}</div>`;
+  let h=`<div class="rp"><div class="blk rh"><div class="rs" style="font-weight:700">အဝယ်တော်</div><div class="rt">${title||'ထုတ်ငွေအလိုက် စာရင်းရှင်းတမ်း'}</div><div class="rs">${esc(sub)}</div><div class="rs">ထုတ်ယူသည့်ရက် - ${today()}</div></div><div class="blk">${kpi(...k)}</div>`;
   for(const a of A){
     const ee=E.filter(e=>e.advance_id===a.id),rr=R.filter(r=>r.advance_id===a.id);
     h+=`<h4 class="blk">💵 ${a.date} · ${esc(a.issuer)} · ${esc(a.payment_type)} · ${a.status==='Settled'?'စာရင်းရှင်းပြီး':'သုံးနေဆဲ'}</h4>`+(A.length>1?`<div class="rs blk">ထုတ်ငွေ ${fmt(a.amount)} · သုံးငွေ ${fmt(a.spent)} · ပြန်အပ်ငွေ ${fmt(a.refunded)}</div>`:'')+`<h5 class="blk">🛒 သုံးငွေ စာရင်း</h5>${ee.length?expT(ee):'<div class="rs">မရှိပါ။</div>'}<h5 class="blk">↩️ ပြန်အပ်ငွေ</h5>${refT(rr)}<div class="bal blk"><span>လက်ကျန်ငွေ</span><span>${fmt(a.left)}</span></div>${vc(ee)}`;
@@ -566,7 +566,7 @@ async function vRep(){
   const pk={day:`<input type="date" value="${rp.d}" onchange="rpSet('d',this.value)">`,month:`<input type="month" value="${rp.m}" onchange="rpSet('m',this.value)">`,year:`<input type="number" value="${rp.y}" onchange="rpSet('y',this.value)">`,custom:`<div class="row"><input type="date" value="${rp.from}" onchange="rpSet('from',this.value)"><input type="date" value="${rp.to}" onchange="rpSet('to',this.value)"></div>`}[rp.mode];
   const sl=(k,arr,n)=>`<label>${n}</label><select onchange="rpSet('${k}',this.value)"><option value="">အားလုံး</option>${arr.map(x=>`<option${rp[k]===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
   const tb=(head,rows)=>`<div class="card tw rp"><table><thead><tr>${head}</tr></thead><tbody>${rows||'<tr><td colspan="4">မရှိပါ။</td></tr>'}</tbody></table></div>`;
-  return `<div class="card rp"><div class="rt">အစီရင်ခံစာ</div><div class="rs">ကာလ - ${esc(rpText())}</div><div class="rs">ထုတ်ယူသည့်ရက် - ${today()}</div></div>`+kpi(T,S,RF,T-SA-RF)+
+  return `<div class="card rp"><div class="rs" style="font-weight:700">အဝယ်တော်</div><div class="rt">အစီရင်ခံစာ</div><div class="rs">ကာလ - ${esc(rpText())}</div><div class="rs">ထုတ်ယူသည့်ရက် - ${today()}</div></div>`+kpi(T,S,RF,T-SA-RF)+
   (S>SA?`<p class="muted">ကိုယ်ပိုင်စိုက်ငွေ/ဆိုင်အကြွေး ${fmt(S-SA)} ပါဝင်ပါသည် (လက်ကျန်ငွေတွင် မနုတ်ပါ)</p>`:'')+
   `<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${mode}</div><div style="margin-top:12px">${pk}</div>${sl('loc',locs,'အသုံးပြုမည့်နေရာ')}${sl('cat',cats,'အုပ်စု')}</div>${exBtns()}
   <h3>💵 ထုတ်ငွေများ (${A.length})</h3><p class="muted" style="margin:0 0 8px">အတန်းကို နှိပ်၍ စာရင်းရှင်းတမ်း ကြည့်ပါ</p>`+
