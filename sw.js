@@ -1,8 +1,8 @@
-const CACHE='purchasing-v8';
+const CACHE='purchasing-v13';
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
 const DEXIE=CDN+'dexie/3.2.4/dexie.min.js';
 const OPTIONAL=[CDN+'xlsx/0.18.5/xlsx.full.min.js',CDN+'html2canvas/1.4.1/html2canvas.min.js',CDN+'jspdf/2.5.1/jspdf.umd.min.js'];
-const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./Pyidaungsu-2_5_3_Regular.ttf'];
+const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-32.png','./Pyidaungsu-2_5_3_Regular.ttf'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(async c=>{
