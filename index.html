@@ -552,15 +552,16 @@ async function prMgr(){
 async function ivPr(id){prSel=id||null;await prSave();const r=prRec();if(r)ivW(r.paper)}
 
 /* ===== v15: ပြန်အပ်ငွေ page (outstanding balances + auto-fill refund entry) ===== */
+const netFor=(m,x)=>Math.max(0,r2(m.T-m.S-(m.RF-(x||0))));
 const dmy=d=>String(d||'').split('-').reverse().join('-');
 const rgKey=e=>e.refund_group||('e'+e.id);
 const rgNew=()=>'rg_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 async function rfModel(){
   const d=await data(),rows=d.A.filter(a=>a.amount-a.spent>0.5||a.refunded>0.5).sort((x,y)=>(x.date||'').localeCompare(y.date||'')||x.id-y.id);
-  const pre=r2(rows.reduce((s,a)=>s+(a.amount-a.spent),0)),ref=r2(rows.reduce((s,a)=>s+a.refunded,0)),net=r2(rows.reduce((s,a)=>s+a.left,0));
+  const T=r2(d.t),S=r2(d.sAll),RF=r2(d.r),UL=r2(d.sAll-d.s),pre=r2(T-S),raw=r2(T-S-RF),net=Math.max(0,raw),ref=RF;
   const G=new Map();
   d.R.forEach(r=>{const k=rgKey(r.e);if(!G.has(k))G.set(k,{key:k,date:r.date,name:r.receiver,note:r.note||'',total:0,parts:[]});const g=G.get(k);g.total=r2(g.total+(+r.amount||0));g.parts.push({adv:r.advance_id,amount:+r.amount||0,id:r.e.id})});
-  return{d,rows,pre,ref,net,groups:[...G.values()].sort((x,y)=>(y.date||'').localeCompare(x.date||''))};
+  return{d,rows,T,S,RF,UL,pre,raw,net,ref,groups:[...G.values()].sort((x,y)=>(y.date||'').localeCompare(x.date||''))};
 }
 async function vRefund(){
   const m=await rfModel(),Am=Object.fromEntries(m.d.A.map(a=>[a.id,a]));
@@ -569,12 +570,13 @@ async function vRefund(){
   ${a.refunded>0.5?kv('ပြန်အပ်ပြီးငွေ',fmt(a.refunded))+kv('လက်ကျန်ငွေ (net)',fmt(a.left)):''}${overBanner(a)}</div>`).join('')||'<div class="card muted">ပြန်အပ်ရန် ကျန်ငွေ မရှိသေးပါ။</div>';
   const list=m.groups.map(g=>`<div class="card">${topC(esc(g.name),dmy(g.date),g.total,'#6D28D9')}<div class="chips"><span class="chip">💵 ${g.parts.length} ခု</span></div>${g.note?`<div class="muted">📝 ${esc(g.note)}</div>`:''}
   <div class="foot"><span></span>${acts(`rfView('${g.key}')`,`rfOpen('${g.key}')`,`rfDel('${g.key}')`)}</div></div>`).join('')||'<div class="card muted">ပြန်အပ်ငွေ စာရင်း မရှိသေးပါ။</div>';
-  return `<button class="add purple" onclick="rfOpen()">+ ပြန်အပ်ငွေ စာရင်းသွင်း</button><h3>ပြန်အပ်ရန် ကျန်ငွေများ</h3>${adv}
-  <div class="card"><div class="kv"><span>ကျန်ငွေ စုစုပေါင်း (ပြန်အပ်ငွေ မနုတ်ခင်)</span><b>${fmt(m.pre)}</b></div><div class="kv"><span>ပြန်အပ်ပြီးငွေ စုစုပေါင်း</span><b style="color:#6D28D9">${fmt(m.ref)}</b></div><div class="kv"><span>လက်ကျန်ငွေ (net)</span><b style="color:#047857;font-size:20px">${fmt(m.net)}</b></div>${m.rows.length&&Math.abs(m.net)<0.5?'<div style="margin-top:10px">'+settledBadge+'</div>':''}</div>
+  return `<button class="add purple" onclick="rfOpen()">+ ပြန်အပ်ငွေ စာရင်းသွင်း</button><h3>ပြန်အပ်ရန် ကျန်ငွေများ</h3>${m.UL>0.5?'<p class="muted" style="margin:0 0 8px">ထုတ်ငွေတစ်ခုချင်းစီ၏ ကျန်ငွေတွင် မချိတ်ဆက်သော သုံးငွေ မပါပါ။ အောက်ဆုံး စုစုပေါင်းတွင် နုတ်ပြီးဖြစ်သည်။</p>':''}${adv}
+  <div class="card">${kv('ထုတ်ငွေ စုစုပေါင်း',fmt(m.T))}${kv('သုံးငွေ စုစုပေါင်း (ချိတ်ဆက်ထားသည့် + မချိတ်ဆက်ထားသည့်)',fmt(m.S))}${kv('ကျန်ငွေ စုစုပေါင်း (ပြန်အပ်ငွေ မနုတ်ခင်)',fmt(m.pre))}${kv('ပြန်အပ်ပြီးငွေ စုစုပေါင်း',`<span style="color:#6D28D9">${fmt(m.RF)}</span>`)}${kv('ပြန်အပ်နိုင်သော လက်ကျန်ငွေ (net)',`<span style="color:#047857;font-size:20px">${fmt(m.net)}</span>`)}${m.T>0&&Math.abs(m.raw)<0.5?'<div style="margin-top:10px">'+settledBadge+'</div>':''}
+  ${m.UL>0.5?`<div class="warn blk">ထုတ်ငွေနှင့် မချိတ်ဆက်သော သုံးငွေ ${fmt(m.UL)} ကို နုတ်ပြီး ပြန်အပ်နိုင်သော ပမာဏကို တွက်ထားပါသည်။</div>`:''}${m.raw<-0.5?`<div class="warn blk">သုံးငွေသည် ထုတ်ငွေထက် ${fmt(-m.raw)} များနေသောကြောင့် ပြန်အပ်စရာ မရှိပါ။</div>`:''}</div>
   <h3>ပြန်အပ်ငွေစာရင်း</h3>${list}`;
 }
 async function rfOpen(g){
-  const m=await rfModel(),old=g?m.groups.find(x=>x.key===g):null,avail=r2(m.net+(old?old.total:0));
+  const m=await rfModel(),old=g?m.groups.find(x=>x.key===g):null,avail=netFor(m,old?old.total:0);
   if(!old&&avail<=0.5)return alert('ပြန်အပ်ရန် ကျန်ငွေ မရှိပါ');
   sheet(old?'ပြန်အပ်ငွေ ပြင်ရန်':'ပြန်အပ်ငွေ စာရင်းသွင်း',`<div class="card"><div class="kv"><span>ပြန်အပ်နိုင်သော ကျန်ငွေ စုစုပေါင်း</span><b>${fmt(avail)}</b></div></div>
   <label>လက်ရှိလက်ကျန်ငွေ (ပြန်အပ်မည့် ပမာဏ - ပြင်နိုင်သည်)</label><input class="big" id="rf_amt" type="number" inputmode="decimal" value="${old?old.total:avail}">
@@ -589,7 +591,7 @@ async function rfSave(g){
   const m=await rfModel(),old=g?m.d.R.filter(r=>rgKey(r.e)===g):[],back={};
   old.forEach(r=>back[r.advance_id]=(back[r.advance_id]||0)+(+r.amount||0));
   const pool=m.rows.map(a=>({a,av:r2(a.left+(back[a.id]||0))})).filter(x=>x.av>0.5),total=r2(pool.reduce((s,x)=>s+x.av,0));
-  if(amt>total+0.5)return alert('ပြန်အပ်ငွေသည် ကျန်ငွေ ('+fmt(total)+') ထက် များနေပါသည်');
+  const lim=Math.min(total,netFor(m,r2(old.reduce((s,r)=>s+(+r.amount||0),0))));if(amt>lim+0.5)return alert('ပြန်အပ်ငွေသည် ပြန်အပ်နိုင်သော ကျန်ငွေ ('+fmt(lim)+') ထက် များနေပါသည်');
   let rest=amt;const alloc=[];
   for(const x of pool){if(rest<=0.004)break;const t=r2(Math.min(x.av,rest));alloc.push([x.a.id,t]);rest=r2(rest-t)}
   const gid=g&&!/^e\d+$/.test(g)?g:rgNew();
@@ -605,7 +607,7 @@ async function rfSave(g){
 async function rfView(g){
   const m=await rfModel(),x=m.groups.find(y=>y.key===g);if(!x)return;
   sheet('ပြန်အပ်ငွေ အသေးစိတ်',`<div class="card">${kv('ရက်စွဲ',dmy(x.date))}${kv('အမည်',esc(x.name))}${kv('ပြန်အပ်ငွေ',fmt(x.total))}${kv('မှတ်ချက်',esc(x.note)||'-')}</div><h3>ထုတ်ငွေအလိုက် ခွဲဝေမှု</h3><div class="card">`+
-  x.parts.map(p=>{const a=m.d.A.find(z=>z.id===p.adv);return kv(a?dmy(a.date)+' · '+esc(a.issuer):'-',fmt(p.amount))}).join('')+`</div><div class="card">${kv('လက်ကျန်ငွေ (net)',fmt(m.net))}</div><button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
+  x.parts.map(p=>{const a=m.d.A.find(z=>z.id===p.adv);return kv(a?dmy(a.date)+' · '+esc(a.issuer):'-',fmt(p.amount))}).join('')+`</div><div class="card">${kv('ပြန်အပ်နိုင်သော လက်ကျန်ငွေ (net)',fmt(m.net))}</div><button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
 }
 async function rfDel(g){
   if(!confirm('ဤစာရင်းကို ဖျက်ရန် သေချာပါသလား?'))return;
