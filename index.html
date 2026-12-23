@@ -20,7 +20,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pyidaungsu','Noto Sans Myanmar','Myanmar Text',sans-serif;font-size:16px;line-height:1.6}
 header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;font-size:20px;font-weight:700}
-main{padding:16px 16px calc(160px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+main{padding:16px 16px calc(110px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .sum div{border-radius:12px;padding:14px;color:#fff}
@@ -37,7 +37,7 @@ main{padding:16px 16px calc(160px + env(safe-area-inset-bottom));max-width:640px
 .row .btn.red{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
 .ex .btn.blue{background:var(--pri);color:#fff;border-color:var(--pri)}
 .ex .btn.green{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
-#fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#fab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .fb{width:56px;height:56px;border-radius:50%;border:0;background:var(--pri);color:#fff;font:inherit;font-size:32px;line-height:1;box-shadow:0 4px 12px rgba(17,24,39,.25);transition:transform .2s;cursor:pointer;position:relative;z-index:10}
 .fb.open{transform:rotate(45deg)}
 .fbk{position:fixed;inset:0;background:rgba(17,24,39,.35);z-index:9}
@@ -66,6 +66,13 @@ body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .rc .rr{display:flex;justify-content:space-between;gap:8px}.rc .rr span:last-child,.rc .rr b{text-align:right}.rc .it{margin-bottom:6px}.rc .tot{font-size:24px;font-weight:700}
 .rc .paid{display:inline-block;border:3px solid #000;padding:0 22px;font-size:28px;font-weight:700}.rc .cbx{display:inline-block;width:18px;height:18px;border:2px solid #000;vertical-align:-2px;position:relative}.rc .cbx i{position:absolute;inset:2px;background:#000}
 @media print{#pa .rc{margin:0}}
+.hb{min-width:48px;min-height:48px;border:0;border-radius:12px;background:#fff;color:var(--pri);font:inherit;font-size:26px;line-height:1;cursor:pointer}
+#drw{position:fixed;inset:0;z-index:40;visibility:hidden;transition:visibility 0s .25s}#drw.open{visibility:visible;transition-delay:0s}
+.dbk{position:absolute;inset:0;background:rgba(17,24,39,.45);opacity:0;transition:opacity .25s}#drw.open .dbk{opacity:1}
+.dpn{position:absolute;left:0;top:0;bottom:0;width:min(82vw,320px);background:#fff;border-right:1px solid var(--bd);transform:translateX(-100%);transition:transform .25s;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}#drw.open .dpn{transform:translateX(0)}
+.dh{padding:8px 8px 16px;border-bottom:1px solid var(--bd);margin-bottom:8px}.dt{font-size:22px;font-weight:700;color:var(--pri)}.du{color:var(--slate)}
+.di{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:700;padding:0 12px;text-align:left;margin-bottom:4px;cursor:pointer}.di span{font-size:22px}.di.on{background:#EFF6FF;color:#1D4ED8}
+.rc{position:relative;overflow:hidden}.rc .wm{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%) rotate(-28deg);color:rgba(220,38,38,.5);font-weight:700;line-height:1;letter-spacing:2px;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .lnk{background:none;border:0;color:#64748B;text-decoration:underline;font:inherit;min-height:48px}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.kpi>div{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px}.kpi small{display:block;color:#64748B;font-size:14px}.kpi b{font-size:18px;color:#111827;word-break:break-word}
 .rp{color:#111827;font-size:14px}.rp .rh{border-bottom:2px solid var(--pri);padding-bottom:10px;margin-bottom:14px}.rp .rt{font-size:22px;font-weight:700;color:var(--pri)}.rp .rs{color:#64748B;font-size:14px}
@@ -104,11 +111,11 @@ nav button span{font-size:20px}nav button.on{color:#fff;background:var(--pri)}
 </style>
 </head>
 <body>
-<header style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span id="hd">ပင်မ</span><button onclick="go('set')" style="min-height:48px;border:0;border-radius:12px;background:#fff;color:var(--pri);font:inherit;font-weight:700;font-size:16px;padding:0 14px">⚙️ ဆက်တင်</button></header>
+<header style="display:flex;align-items:center;gap:10px"><button class="hb" onclick="drwOpen()" aria-label="မီနူး ဖွင့်ရန်">☰</button><span id="hd" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ပင်မ</span></header>
 <main id="app"></main>
-<nav id="nav"></nav>
 <div id="sheet" hidden></div>
 <div id="fab"></div>
+<div id="drw"><div class="dbk" onclick="drwClose()"></div><aside class="dpn" id="dpn" aria-label="မီနူး"></aside></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
@@ -117,23 +124,24 @@ nav button span{font-size:20px}nav button.on{color:#fff;background:var(--pri)}
 const db=new Dexie('purchasing_db');
 db.version(1).stores({advances:'++id,date,issuer,status',expenses:'++id,advance_id,date,shop_name,category',expense_items:'++id,expense_id,item_name',refunds:'++id,advance_id,date,receiver',settings:'key'});
 db.version(2).stores({expenses:'++id,advance_id,date,shop_name,category,location',expense_items:'++id,expense_id,item_name,unit'});
-db.on('populate',()=>{db.settings.bulkAdd([{key:'reset_password',value:'2027'},{key:'last_backup_date',value:null}])});
+db.on('populate',()=>{db.settings.bulkAdd([{key:'last_backup_date',value:null}])});
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const fmt=n=>(+n||0).toLocaleString('en-US')+' ကျပ်';
-const TABS=[['home','🏠','ပင်မ','var(--ink)'],['adv','💵','ထုတ်ငွေ','var(--blue)'],['exp','🛒','သုံးငွေ','var(--amber)'],['rep','📊','အစီရင်ခံစာ','var(--slate)']];
+const TABS=[['home','🏠','ပင်မ','var(--ink)'],['adv','💵','ထုတ်ငွေ','var(--blue)'],['exp','🛒','သုံးငွေ','var(--amber)'],['ref','↩️','ပြန်အပ်ငွေ','var(--purple)'],['rep','📊','အစီရင်ခံစာ','var(--slate)']];
 let tab='home',showSettled=false;
 
-const cards=d=>kpi(d.t,d.s,d.r,d.bal);
+const balOf=(T,S,RF)=>T-S-RF; /* overall balance = advances - all expenses (linked + unlinked) - refunds */
+const cards=d=>kpi(d.t,d.sAll,d.r,balOf(d.t,d.sAll,d.r),' စုစုပေါင်း');
 const badge=a=>(a.status==='Settled'||Math.abs(a.left)<0.5)?settledBadge:'<span class="badge" style="background:#EFF6FF;color:#1D4ED8">သုံးနေဆဲ</span>';
 const advLabel=a=>`${a.date} · ${esc(a.issuer)} · ${fmt(a.amount)}`;
 
 function go(t){tab=t;render();scrollTo(0,0)}
 async function render(){
   nav();fabOpen=false;fabUpdate();
-  const v={home:vHome,adv:vAdv,exp:vExp,rep:vRep,set:vSet,all:vAll}[tab];
+  const v={home:vHome,adv:vAdv,exp:vExp,ref:vRefund,rep:vRep,set:vSet,all:vAll}[tab];
   $('#app').innerHTML=v?await v():`<div class="card ph"><span>🚧</span><h3>${tab==='exp'?'သုံးငွေ':'အစီရင်ခံစာ'}</h3><p class="muted">နောက်အဆင့်တွင် ထည့်သွင်းပါမည်။</p></div>`;
 }
 
@@ -253,22 +261,17 @@ async function bkBanner(){
   return `<div style="background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA;border-radius:12px;padding:14px;margin-bottom:16px"><b>⚠️ Data များ မဆုံးရှုံးစေရန် Backup ဖိုင် သိမ်းဆည်းထားပါ</b><div class="row" style="margin-top:10px"><button class="btn blue" onclick="doBackup()">💾 Backup သိမ်းရန်</button><button class="btn gray" onclick="bkHide=true;render()">✖ ပိတ်မည်</button></div></div>`;
 }
 function resetForm(){
-  sheet('Data အားလုံးဖျက်ရန်',`<p style="color:var(--red);font-weight:700">⚠️ ထုတ်ငွေ၊ သုံးငွေ၊ ပြန်အပ်ငွေ စာရင်းအားလုံး အပြီးအပိုင် ပျက်သွားပါမည်။</p><label>Password</label><input type="password" id="rs_pw" placeholder="Password ထည့်ပါ"><div style="height:16px"></div><button class="btn solidred" onclick="doReset()">🗑 ဖျက်မည်</button><button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
+  sheet('Data အားလုံးဖျက်ရန်',`<p style="color:var(--red);font-weight:700">⚠️ ထုတ်ငွေ၊ သုံးငွေ၊ ပြန်အပ်ငွေ စာရင်းအားလုံး အပြီးအပိုင် ပျက်သွားပါမည်။</p><label>PIN</label><input type="password" id="rs_pw" inputmode="numeric" placeholder="PIN ထည့်ပါ"><div style="height:16px"></div><button class="btn solidred" onclick="doReset()">🗑 ဖျက်မည်</button><button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
 }
 async function doReset(){
-  if($('#rs_pw').value!==String(await getSet('reset_password')))return alert('Password မှားယွင်းနေပါသည်');
+  if(!(await verifyPin($('#rs_pw').value)))return alert('Password မှားယွင်းနေပါသည်');
   await db.transaction('rw',db.advances,db.expenses,db.expense_items,db.refunds,async()=>{await db.advances.clear();await db.expenses.clear();await db.expense_items.clear();await db.refunds.clear()});
   await db.settings.put({key:'last_backup_date',value:null});
   closeSheet();alert('Data အားလုံး ဖျက်ပြီးပါပြီ');go('home');
 }
-async function chgPw(){
-  if($('#cp_old').value!==String(await getSet('reset_password')))return alert('Password မှားယွင်းနေပါသည်');
-  const n=$('#cp_new').value;if(!n)return alert('Password အသစ် ထည့်ပါ');
-  await db.settings.put({key:'reset_password',value:n});$('#cp_old').value='';$('#cp_new').value='';alert('Password ပြောင်းပြီးပါပြီ');
-}
 
 /* ===== Step 4: calm UI, executive report, real PDF ===== */
-const kpi=(a,s,r,b)=>`<div class="kpi">`+[['ထုတ်ငွေ',a,'#EFF6FF','#1D4ED8','💵'],['သုံးငွေ',s,'#FFF7ED','#C2410C','🛒'],['ပြန်အပ်ငွေ',r,'#F5F3FF','#6D28D9','↩️'],['လက်ကျန်ငွေ',b,'#ECFDF5','#047857','💰']].map(([n,v,bg,c,i])=>`<div style="border-top:3px solid ${c}"><small><span style="background:${bg};color:${c};border-radius:8px;padding:0 6px">${i}</span> ${n}</small><b>${fmt(v)}</b></div>`).join('')+`</div>`;
+const kpi=(a,s,r,b,suf)=>`<div class="kpi">`+[['ထုတ်ငွေ',a,'#EFF6FF','#1D4ED8','💵'],['သုံးငွေ',s,'#FFF7ED','#C2410C','🛒'],['ပြန်အပ်ငွေ',r,'#F5F3FF','#6D28D9','↩️'],['လက်ကျန်ငွေ',b,'#ECFDF5','#047857','💰']].map(([n,v,bg,c,i])=>`<div style="border-top:3px solid ${c}"><small><span style="background:${bg};color:${c};border-radius:8px;padding:0 6px">${i}</span> ${n}${suf||''}</small><b>${fmt(v)}</b></div>`).join('')+`</div>`;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const busy=t=>{let b=$('#busy');if(!t){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='busy';document.body.appendChild(b)}b.innerHTML=`<div>⏳ ${t}</div>`};
 
@@ -377,8 +380,8 @@ async function allDoc(pdf){
 
 /* Reports: summary + 5 detail tables */
 function repSummary(){
-  const {A,E,R}=xc,T=sumK(A,'amount'),S=sumK(E,'total_amount'),RF=sumK(R,'amount'),L=sumK(A.filter(a=>a.left>0.5),'left'),O=A.filter(a=>a.spent>a.amount).reduce((s,a)=>s+a.spent-a.amount,0);
-  return srow('ထုတ်ငွေ စုစုပေါင်း',fmt(T),'#1D4ED8')+srow('သုံးငွေ စုစုပေါင်း',fmt(S),'#C2410C')+subRows(E)+srow('ပြန်အပ်ငွေ စုစုပေါင်း',fmt(RF),'#6D28D9')+srow('လက်ကျန်ငွေ စုစုပေါင်း',fmt(L),'#047857')+srow('စိုက်ထုတ်ထားရငွေ စုစုပေါင်း',fmt(O),'#B91C1C')+vchip(vcount(E));
+  const {A,E,R}=xc,T=sumK(A,'amount'),S=sumK(E,'total_amount'),RF=sumK(R,'amount'),L=balOf(T,S,RF),O=A.filter(a=>a.spent>a.amount).reduce((s,a)=>s+a.spent-a.amount,0),UL=sumK(E.filter(e=>!e.advance_id),'total_amount');
+  return srow('ထုတ်ငွေ စုစုပေါင်း',fmt(T),'#1D4ED8')+srow('သုံးငွေ စုစုပေါင်း',fmt(S),'#C2410C')+subRows(E)+srow('ပြန်အပ်ငွေ စုစုပေါင်း',fmt(RF),'#6D28D9')+srow('လက်ကျန်ငွေ စုစုပေါင်း',fmt(L),'#047857')+srow('စိုက်ထုတ်ထားရငွေ စုစုပေါင်း',fmt(O),'#B91C1C')+vchip(vcount(E))+(UL>0.5?`<div class="rs blk" style="margin:6px 0">ထုတ်ငွေနှင့် မချိတ်ဆက်သော သုံးငွေ ${fmt(UL)} ပါဝင်ပါသည် (လက်ကျန်ငွေတွင် နုတ်ပြီးဖြစ်သည်)</div>`:'');
 }
 async function repDoc(pdf){
   const {A,E,R,Am,sub}=xc,by=await itemsBy(E),lab=id=>Am[id]?Am[id].date+' · '+esc(Am[id].issuer):'-';
@@ -405,6 +408,210 @@ async function vRep(){
   return `<div class="card rp"><div class="rt">အဝယ်တော် ${esc(uname)} ၏ အစီရင်ခံစာ</div><div class="rs">ကာလ - ${esc(rpText())}</div><div class="rs">ပြုလုပ်သည့်ရက် - ${today()}</div></div>`+repSummary()+
   `<div class="card" style="margin-top:12px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${mode}</div><div style="margin-top:12px">${pk}</div>${sl('loc',locs,'အသုံးပြုမည့်နေရာ')}${sl('cat',cats,'အုပ်စု')}</div>${exBtns()}<button class="btn tint" onclick="go('all')">📑 ထုတ်ငွေအားလုံး စာရင်းရှင်းတမ်း</button>
   <h3>ထုတ်ငွေစာရင်း (${A.length})</h3>`+(A.map(advCard).join('')||none)+`<h3>သုံးငွေစာရင်း (${E.length})</h3>`+(E.map(expCard).join('')||none)+`<h3>ပြန်အပ်ငွေစာရင်း (${R.length})</h3>`+(R.map(r=>expCard(r.e)).join('')||none);
+}
+
+/* ===== v14: side drawer, paired printers, BLE hardening, hashed PIN ===== */
+let drwLk=false,PRL=[],prSel=null,btDevs={};
+const MENU=[['home','🏠','ပင်မ'],['adv','💵','ထုတ်ငွေ'],['exp','🛒','သုံးငွေ'],['ref','↩️','ပြန်အပ်ငွေ'],['rep','📊','အစီရင်ခံစာ'],['inv','🧾','ဘောင်ချာထုတ်စက်'],['set','⚙️','ဆက်တင်']];
+function drwOpen(){
+  if(drwLk||sheetLk)return;
+  $('#dpn').innerHTML=`<div class="dh"><div class="dt">အဝယ်တော်</div>${uname?`<div class="du">${esc(uname)}</div>`:''}</div>`+MENU.map(([k,i,n])=>`<button class="di${tab===k?' on':''}" onclick="drwGo('${k}')"><span>${i}</span>${n}</button>`).join('');
+  drwLk=true;lockScroll();$('#drw').classList.add('open');fabUpdate();
+}
+function drwClose(){if(!drwLk)return;$('#drw').classList.remove('open');drwLk=false;unlockScroll();fabUpdate()}
+function drwGo(k){drwClose();if(k==='inv')invOpen();else go(k)}
+
+/* ---- SHA-256 PIN ---- */
+const PINSALT='abtd-v1|',DEFAULT_PIN_HASH='6a84dd0acdc8b964dd7996fbd5ea023af5b18a2cc9565a06dc4664bf211dd667';
+function sha256js(b){
+  const rr=(x,n)=>(x>>>n)|(x<<(32-n)),K=[],H=[];let p=2,c=0;
+  const isP=n=>{for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+  while(c<64){if(isP(p)){if(c<8)H[c]=(Math.pow(p,.5)%1)*4294967296|0;K[c]=(Math.pow(p,1/3)%1)*4294967296|0;c++}p++}
+  const l=b.length,w=[],n=((l+8)>>6)+1,M=new Uint32Array(n*16);
+  for(let i=0;i<l;i++)M[i>>2]|=b[i]<<(24-(i%4)*8);
+  M[l>>2]|=0x80<<(24-(l%4)*8);M[n*16-1]=l*8;
+  for(let o=0;o<n*16;o+=16){
+    let a=H.slice();
+    for(let i=0;i<64;i++){
+      if(i<16)w[i]=M[o+i];else{const s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+      const S1=rr(a[4],6)^rr(a[4],11)^rr(a[4],25),ch=(a[4]&a[5])^(~a[4]&a[6]),t1=(a[7]+S1+ch+K[i]+w[i])|0,S0=rr(a[0],2)^rr(a[0],13)^rr(a[0],22),mj=(a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2]),t2=(S0+mj)|0;
+      a=[(t1+t2)|0,a[0],a[1],a[2],(a[3]+t1)|0,a[4],a[5],a[6]];
+    }
+    for(let i=0;i<8;i++)H[i]=(H[i]+a[i])|0;
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+async function sha256(t){
+  const b=new TextEncoder().encode(t);
+  if(window.crypto&&crypto.subtle){try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}}
+  return sha256js(b);
+}
+const getPinHash=async()=>(await getSet('pin_hash'))||DEFAULT_PIN_HASH;
+const verifyPin=async p=>(await sha256(PINSALT+String(p)))===(await getPinHash());
+async function pinMigrate(){
+  const old=await getSet('reset_password');
+  if(old!==null&&old!==undefined){if(!(await getSet('pin_hash')))await db.settings.put({key:'pin_hash',value:await sha256(PINSALT+String(old))});await db.settings.delete('reset_password')}
+}
+async function chgPw(){
+  if(!(await verifyPin($('#cp_old').value)))return alert('Password မှားယွင်းနေပါသည်');
+  const n=$('#cp_new').value;if(!n||n.length<4)return alert('PIN အသစ် (အနည်းဆုံး ၄ လုံး) ထည့်ပါ');
+  await db.settings.put({key:'pin_hash',value:await sha256(PINSALT+n)});$('#cp_old').value='';$('#cp_new').value='';alert('PIN ပြောင်းပြီးပါပြီ');
+}
+
+/* ---- Paired printers ---- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function prLoad(){PRL=(await getSet('printers'))||[];prSel=(await getSet('printer_sel'))||null;return PRL}
+async function prSave(){await db.settings.put({key:'printers',value:PRL});await db.settings.put({key:'printer_sel',value:prSel})}
+const prRec=()=>PRL.find(p=>p.id===prSel)||null;
+async function prTouch(dev,paper){
+  const id=dev.id||dev.name||'printer';let r=PRL.find(p=>p.id===id);
+  if(!r){r={id,name:dev.name||'Printer',paper:paper||58,last:null};PRL.push(r)}
+  r.name=dev.name||r.name;r.last=new Date().toISOString();btDevs[id]=dev;prSel=id;await prSave();return r;
+}
+function btErr(e){
+  const m=String((e&&e.message)||e),n=e&&e.name;
+  if(n==='NotFoundError'&&/cancel|chosen|selected/i.test(m)||/User cancelled/i.test(m))return{msg:'ပရင်တာ မရွေးထားပါ',cancel:true};
+  if(m==='NO_BLE_SERVICE')return{msg:'ဤပရင်တာသည် <b>Bluetooth Classic (SPP)</b> ဖြစ်နိုင်ပါသည်။ Web Bluetooth သည် BLE ပရင်တာများကိုသာ ချိတ်နိုင်ပါသည်။ Android တွင် RawBT app ကိုသုံးပါ၊ သို့မဟုတ် <b>ပုံအဖြစ်သိမ်းရန် / Share</b> ဖြင့် ပရင့်ထုတ်ပါ။'};
+  if(n==='SecurityError'||n==='NotAllowedError')return{msg:'Bluetooth ခွင့်ပြုချက် လိုအပ်ပါသည်။ ထပ်နှိပ်ပြီး ပရင်တာကို ပြန်ရွေးပေးပါ။ (Browser ၏ Bluetooth ခွင့်ပြုချက်ကို ဖွင့်ထားပါ)'};
+  if(n==='NetworkError'||/connection attempt failed|GATT/i.test(m))return{msg:'ပရင်တာနှင့် ချိတ်၍ မရပါ (Connection attempt failed)။ ပရင်တာ ဖွင့်ထားခြင်း၊ ဖုန်းနှင့် နီးခြင်း၊ တခြားဖုန်း/app နှင့် မချိတ်ထားခြင်း စစ်ပါ။ ပရင်တာကို ပိတ်ပြီး ပြန်ဖွင့်ကြည့်ပါ။ ပရင်တာက Bluetooth Classic ဖြစ်နေလျှင် RawBT သို့မဟုတ် <b>ပုံအဖြစ်သိမ်းရန် / Share</b> ကို သုံးပါ။'};
+  return{msg:esc(m)};
+}
+const BT_PAIRS=[['000018f0-0000-1000-8000-00805f9b34fb','00002af1-0000-1000-8000-00805f9b34fb'],['e7810a71-73ae-499d-8c15-faa9aef0c3f2','bef8d6c9-9c21-4c9e-b632-bd58c1009f9f'],['49535343-fe7d-4ae5-8fa9-9fafd205e455','49535343-8841-43f4-a8d4-ecbe34729bb3'],['0000ffe0-0000-1000-8000-00805f9b34fb','0000ffe1-0000-1000-8000-00805f9b34fb'],['0000ff00-0000-1000-8000-00805f9b34fb','0000ff02-0000-1000-8000-00805f9b34fb']];
+async function btFindChar(srv){
+  for(const [s,c] of BT_PAIRS){try{const ch=await(await srv.getPrimaryService(s)).getCharacteristic(c);if(ch.properties.write||ch.properties.writeWithoutResponse)return ch}catch(e){}}
+  let svcs=[];try{svcs=await srv.getPrimaryServices()}catch(e){}
+  for(const s of svcs){let cs=[];try{cs=await s.getCharacteristics()}catch(e){}for(const c of cs)if(c.properties.write||c.properties.writeWithoutResponse)return c}
+  throw new Error('NO_BLE_SERVICE');
+}
+async function btLink(dev){
+  let last;
+  for(let t=0;t<3;t++){
+    try{const srv=dev.gatt.connected?dev.gatt:await dev.gatt.connect();return await btFindChar(srv)}
+    catch(e){last=e;if(e.message==='NO_BLE_SERVICE')throw e;try{dev.gatt.disconnect()}catch(_){}await sleep(500*(t+1))}
+  }
+  throw last;
+}
+async function btGet(rec){
+  if(rec&&btDevs[rec.id])return btDevs[rec.id];
+  if(rec&&navigator.bluetooth.getDevices){try{const d=(await navigator.bluetooth.getDevices()).find(x=>x.id===rec.id);if(d)return btDevs[rec.id]=d}catch(e){}}
+  return null;
+}
+async function btWrite(ch,bytes){
+  const wr=ch.properties.writeWithoutResponse?ch.writeValueWithoutResponse.bind(ch):ch.writeValue.bind(ch);let size=100;
+  for(let i=0;i<bytes.length;){
+    try{await wr(bytes.slice(i,i+size));i+=size;await sleep(15)}
+    catch(e){if(size>20){size=20;await sleep(60)}else throw e}
+  }
+}
+async function btPrint(rec,mkCanvas,out){
+  let dev=await btGet(rec);
+  if(!dev)dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BT_SVC});
+  out('⏳ Printer သို့ ချိတ်ဆက်နေပါသည်...','blue');
+  const ch=await btLink(dev),cv=await mkCanvas();
+  let c2=ch;if(dev.gatt&&dev.gatt.connected===false)c2=await btLink(dev);
+  out('⏳ Printer သို့ ပို့နေပါသည်...','blue');
+  await btWrite(c2,escRaster(cv));
+  return prTouch(dev,rec?rec.paper:(inv&&inv.w)||58);
+}
+const unsupportedBT='ℹ️ ဤ browser (ဥပမာ iPhone / iPad ၏ Safari) တွင် Web Bluetooth ကို မထောက်ပံ့ပါ။';
+const rcGuide='<br>👉 <b>ပုံအဖြစ်သိမ်းရန် / Share</b> ဖြင့် PNG ပုံကို သိမ်းပြီး <b>RawBT</b>၊ <b>Thermer</b> သို့မဟုတ် ပရင်တာ၏ official app ထဲမှ ပရင့်ထုတ်ပါ။';
+async function ivFallback(msg){
+  const x=IVT.amber,pre=`<div style="background:${x[0]};color:${x[1]};border:1px solid ${x[2]};border-radius:12px;padding:14px;font-weight:700;margin:10px 0;overflow-wrap:anywhere">${msg}${rcGuide}</div>`;
+  if(window.html2canvas)await ivImage(pre);else $('#inv_out').innerHTML=pre;
+}
+async function ivBT(){
+  if(!navigator.bluetooth)return ivFallback(unsupportedBT);
+  const rec=prRec();if(rec&&rec.paper!==inv.w)ivW(rec.paper);
+  if(!window.html2canvas)return alert('ပြုလုပ်ရန် အင်တာနက်ဖြင့် အက်ပ်ကို တစ်ကြိမ် ဖွင့်ပေးပါ');
+  try{await ivSeq();await btPrint(rec,()=>rcCanvas(1),ivNote);ivNote('✅ Printer သို့ ပို့ပြီးပါပြီ','green')}
+  catch(e){const x=btErr(e);if(x.cancel)return ivNote(x.msg,'amber');btDevs={};await ivFallback('❌ Bluetooth Print မအောင်မြင်ပါ - '+x.msg)}
+}
+function testRC(w){return `<div class="rc" style="width:${w===58?384:576}px"><div class="c rb">အဝယ်တော်</div><div class="c">TEST PRINT</div><hr><div>ဗမာစာ စမ်းသပ်ခြင်း ၁၂၃၄၅၆</div><div>Paper: ${w}mm</div><hr><div class="c">OK</div></div>`}
+async function testPrint(rec,out){
+  if(!navigator.bluetooth)return out(unsupportedBT,'amber');
+  if(!window.html2canvas)return alert('ပြုလုပ်ရန် အင်တာနက်ဖြင့် အက်ပ်ကို တစ်ကြိမ် ဖွင့်ပေးပါ');
+  try{await btPrint(rec,()=>rcCanvas(1,testRC(rec?rec.paper:58)),out);out('✅ Test Print ပို့ပြီးပါပြီ','green')}
+  catch(e){const x=btErr(e);out(x.cancel?x.msg:'❌ '+x.msg,x.cancel?'amber':'red')}
+}
+const prOut=(t,c)=>{const m=$('#pr_out');if(!m)return;const x=IVT[c]||IVT.blue;m.innerHTML=t?`<div style="background:${x[0]};color:${x[1]};border:1px solid ${x[2]};border-radius:12px;padding:14px;font-weight:700;margin:10px 0;overflow-wrap:anywhere">${t}</div>`:''};
+async function prAdd(){
+  if(!navigator.bluetooth)return prOut(unsupportedBT,'amber');
+  try{const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BT_SVC});await prTouch(dev,58);render()}
+  catch(e){const x=btErr(e);prOut(x.msg,x.cancel?'amber':'red')}
+}
+async function prPaper(i,v){PRL[i].paper=+v;await prSave()}
+async function prDel(i){if(!confirm('ဤပရင်တာကို စာရင်းမှ ဖယ်ရှားရန် သေချာပါသလား?'))return;const id=PRL[i].id;PRL.splice(i,1);delete btDevs[id];if(prSel===id)prSel=null;await prSave();render()}
+async function prTest(i){await testPrint(PRL[i],prOut)}
+async function prMgr(){
+  await prLoad();
+  return `<div class="card"><h3 style="margin-top:0">🖨 Paired Printers</h3>`+(PRL.length?PRL.map((p,i)=>`<div class="card" style="background:#F8FAFC"><div class="kv"><span>${esc(p.name)}</span><b>${p.last?new Date(p.last).toLocaleString('en-GB'):'မသုံးရသေး'}</b></div><div class="muted" style="overflow-wrap:anywhere">ID: ${esc(p.id)}</div>
+  <label>စက္ကူအကျယ်</label><select onchange="prPaper(${i},this.value)"><option value="58"${p.paper===58?' selected':''}>58mm</option><option value="80"${p.paper===80?' selected':''}>80mm</option></select>
+  <div class="foot"><button class="tg" onclick="prTest(${i})">🧪 Test Print</button><div class="ic"><button class="ib d" title="ဖျက်ရန်" aria-label="ဖျက်ရန်" onclick="prDel(${i})">🗑</button></div></div></div>`).join(''):'<p class="muted">ချိတ်ထားသော ပရင်တာ မရှိသေးပါ။</p>')+
+  `<button class="btn blue" onclick="prAdd()">➕ ပရင်တာ ချိတ်ဆက်ရန်</button><div id="pr_out"></div><p class="muted">Browser ၏ လုံခြုံရေးကြောင့် MAC address ကို မရနိုင်ပါ။ ပရင်တာနာမည်နှင့် Browser ပေးသော device ID ကိုသာ မှတ်ထားပါသည်။ Browser က ခွင့်ပြုချက်ပြန်မေးလျှင် ပရင်တာကို ပြန်ရွေးပေးပါ။ Bluetooth Print သည် Android / Laptop ၏ Chrome တွင်သာ ရနိုင်ပါသည်။</p></div>`;
+}
+async function ivPr(id){prSel=id||null;await prSave();const r=prRec();if(r)ivW(r.paper)}
+
+/* ===== v15: ပြန်အပ်ငွေ page (outstanding balances + auto-fill refund entry) ===== */
+const dmy=d=>String(d||'').split('-').reverse().join('-');
+const rgKey=e=>e.refund_group||('e'+e.id);
+const rgNew=()=>'rg_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+async function rfModel(){
+  const d=await data(),rows=d.A.filter(a=>a.amount-a.spent>0.5||a.refunded>0.5).sort((x,y)=>(x.date||'').localeCompare(y.date||'')||x.id-y.id);
+  const pre=r2(rows.reduce((s,a)=>s+(a.amount-a.spent),0)),ref=r2(rows.reduce((s,a)=>s+a.refunded,0)),net=r2(rows.reduce((s,a)=>s+a.left,0));
+  const G=new Map();
+  d.R.forEach(r=>{const k=rgKey(r.e);if(!G.has(k))G.set(k,{key:k,date:r.date,name:r.receiver,note:r.note||'',total:0,parts:[]});const g=G.get(k);g.total=r2(g.total+(+r.amount||0));g.parts.push({adv:r.advance_id,amount:+r.amount||0,id:r.e.id})});
+  return{d,rows,pre,ref,net,groups:[...G.values()].sort((x,y)=>(y.date||'').localeCompare(x.date||''))};
+}
+async function vRefund(){
+  const m=await rfModel(),Am=Object.fromEntries(m.d.A.map(a=>[a.id,a]));
+  const adv=m.rows.map(a=>`<div class="card"><div class="top"><div class="nm">${dmy(a.date)} · ${esc(a.issuer)}</div>${Math.abs(a.left)<0.5?settledBadge:''}</div>
+  <div style="margin:8px 0;overflow-wrap:anywhere">ထုတ်ငွေ <b>${num(a.amount)}</b> − သုံးငွေ <b>${num(a.spent)}</b> = ကျန်ငွေ <b style="color:#047857">${num(a.amount-a.spent)}</b></div>
+  ${a.refunded>0.5?kv('ပြန်အပ်ပြီးငွေ',fmt(a.refunded))+kv('လက်ကျန်ငွေ (net)',fmt(a.left)):''}${overBanner(a)}</div>`).join('')||'<div class="card muted">ပြန်အပ်ရန် ကျန်ငွေ မရှိသေးပါ။</div>';
+  const list=m.groups.map(g=>`<div class="card">${topC(esc(g.name),dmy(g.date),g.total,'#6D28D9')}<div class="chips"><span class="chip">💵 ${g.parts.length} ခု</span></div>${g.note?`<div class="muted">📝 ${esc(g.note)}</div>`:''}
+  <div class="foot"><span></span>${acts(`rfView('${g.key}')`,`rfOpen('${g.key}')`,`rfDel('${g.key}')`)}</div></div>`).join('')||'<div class="card muted">ပြန်အပ်ငွေ စာရင်း မရှိသေးပါ။</div>';
+  return `<button class="add purple" onclick="rfOpen()">+ ပြန်အပ်ငွေ စာရင်းသွင်း</button><h3>ပြန်အပ်ရန် ကျန်ငွေများ</h3>${adv}
+  <div class="card"><div class="kv"><span>ကျန်ငွေ စုစုပေါင်း (ပြန်အပ်ငွေ မနုတ်ခင်)</span><b>${fmt(m.pre)}</b></div><div class="kv"><span>ပြန်အပ်ပြီးငွေ စုစုပေါင်း</span><b style="color:#6D28D9">${fmt(m.ref)}</b></div><div class="kv"><span>လက်ကျန်ငွေ (net)</span><b style="color:#047857;font-size:20px">${fmt(m.net)}</b></div>${m.rows.length&&Math.abs(m.net)<0.5?'<div style="margin-top:10px">'+settledBadge+'</div>':''}</div>
+  <h3>ပြန်အပ်ငွေစာရင်း</h3>${list}`;
+}
+async function rfOpen(g){
+  const m=await rfModel(),old=g?m.groups.find(x=>x.key===g):null,avail=r2(m.net+(old?old.total:0));
+  if(!old&&avail<=0.5)return alert('ပြန်အပ်ရန် ကျန်ငွေ မရှိပါ');
+  sheet(old?'ပြန်အပ်ငွေ ပြင်ရန်':'ပြန်အပ်ငွေ စာရင်းသွင်း',`<div class="card"><div class="kv"><span>ပြန်အပ်နိုင်သော ကျန်ငွေ စုစုပေါင်း</span><b>${fmt(avail)}</b></div></div>
+  <label>လက်ရှိလက်ကျန်ငွေ (ပြန်အပ်မည့် ပမာဏ - ပြင်နိုင်သည်)</label><input class="big" id="rf_amt" type="number" inputmode="decimal" value="${old?old.total:avail}">
+  <label>ရက်စွဲ</label><input type="date" id="rf_date" value="${old?old.date:today()}">`+combo('rf_name','အမည်','advances','issuer',old?old.name:'','လက်ခံသူ အမည်')+
+  `<label>မှတ်ချက် (မဖြည့်လည်းရ)</label><input id="rf_note" placeholder="မှတ်ချက်" value="${esc(old?old.note:'')}"><div style="height:16px"></div>
+  <button class="btn purple" onclick="rfSave('${g||''}')">💾 သိမ်းမည်</button><button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
+}
+async function rfSave(g){
+  const amt=r2($('#rf_amt').value),name=$('#rf_name').value.trim(),date=$('#rf_date').value||today(),note=$('#rf_note').value.trim();
+  if(!(amt>0))return alert('ပြန်အပ်ငွေ ပမာဏ ထည့်ပါ');
+  if(!name)return alert('အမည် ထည့်ပါ');
+  const m=await rfModel(),old=g?m.d.R.filter(r=>rgKey(r.e)===g):[],back={};
+  old.forEach(r=>back[r.advance_id]=(back[r.advance_id]||0)+(+r.amount||0));
+  const pool=m.rows.map(a=>({a,av:r2(a.left+(back[a.id]||0))})).filter(x=>x.av>0.5),total=r2(pool.reduce((s,x)=>s+x.av,0));
+  if(amt>total+0.5)return alert('ပြန်အပ်ငွေသည် ကျန်ငွေ ('+fmt(total)+') ထက် များနေပါသည်');
+  let rest=amt;const alloc=[];
+  for(const x of pool){if(rest<=0.004)break;const t=r2(Math.min(x.av,rest));alloc.push([x.a.id,t]);rest=r2(rest-t)}
+  const gid=g&&!/^e\d+$/.test(g)?g:rgNew();
+  await db.transaction('rw',db.expenses,db.expense_items,async()=>{
+    for(const r of old){await db.expense_items.where('expense_id').equals(r.e.id).delete();await db.expenses.delete(r.e.id)}
+    for(const [aid,t] of alloc){
+      const id=await db.expenses.add({advance_id:aid,payment_source:'Advance',pay_method:'Cash',location:'',date,shop_name:name,category:'ပြန်အပ်ငွေ',subcategory:'',voucher_image:null,total_amount:t,note,is_refund:true,refund_group:gid});
+      await db.expense_items.add({expense_id:id,item_name:'ကျန်ငွေ ပြန်အပ်ခြင်း',qty:1,unit:'',price:t,subtotal:t});
+    }
+  });
+  await ddAdd('issuer',name);closeSheet();render();
+}
+async function rfView(g){
+  const m=await rfModel(),x=m.groups.find(y=>y.key===g);if(!x)return;
+  sheet('ပြန်အပ်ငွေ အသေးစိတ်',`<div class="card">${kv('ရက်စွဲ',dmy(x.date))}${kv('အမည်',esc(x.name))}${kv('ပြန်အပ်ငွေ',fmt(x.total))}${kv('မှတ်ချက်',esc(x.note)||'-')}</div><h3>ထုတ်ငွေအလိုက် ခွဲဝေမှု</h3><div class="card">`+
+  x.parts.map(p=>{const a=m.d.A.find(z=>z.id===p.adv);return kv(a?dmy(a.date)+' · '+esc(a.issuer):'-',fmt(p.amount))}).join('')+`</div><div class="card">${kv('လက်ကျန်ငွေ (net)',fmt(m.net))}</div><button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
+}
+async function rfDel(g){
+  if(!confirm('ဤစာရင်းကို ဖျက်ရန် သေချာပါသလား?'))return;
+  const m=await rfModel(),x=m.groups.find(y=>y.key===g);if(!x)return;
+  await db.transaction('rw',db.expenses,db.expense_items,async()=>{for(const p of x.parts){await db.expense_items.where('expense_id').equals(p.id).delete();await db.expenses.delete(p.id)}});
+  render();
 }
 
 /* FAB */
@@ -486,7 +693,8 @@ async function data(){
   const by=(x,y)=>(y.date||'').localeCompare(x.date||'')||y.id-x.id;
   A.sort(by);R.sort(by);
   const t=A.reduce((s,a)=>s+(+a.amount||0),0),s=E.filter(e=>e.advance_id).reduce((s,e)=>s+(+e.total_amount||0),0),r=R.reduce((s,x)=>s+(+x.amount||0),0);
-  return{A,E,R,t,s,r,bal:t-s-r};
+  const sAll=E.reduce((x,e)=>x+(+e.total_amount||0),0);
+  return{A,E,R,t,s,sAll,r,bal:t-s-r};
 }
 const legacyRef=r=>({advance_id:r.advance_id,payment_source:'Advance',pay_method:'Cash',location:'',date:r.date,shop_name:r.receiver||'ပြန်အပ်ငွေ',category:'ပြန်အပ်ငွေ',subcategory:'',voucher_image:null,total_amount:+r.amount||0,note:r.note||'',is_refund:true});
 async function migrate(){
@@ -494,7 +702,7 @@ async function migrate(){
   await db.transaction('rw',db.expenses,db.refunds,async()=>{for(const r of rs)await db.expenses.add(legacyRef(r));await db.refunds.clear()});
 }
 async function boot(){
-  await db.open();await migrate();await ddSeed();
+  await db.open();await migrate();await pinMigrate();await ddSeed();
   await db.settings.bulkDelete(['ai_key','ai_provider','ai_model','ai_base']);
   uname=await getSet('user_name')||'';
   await render();if(!uname)askName();
@@ -505,12 +713,11 @@ function askName(){
 }
 async function saveName(){const n=$('#un_in').value.trim();if(!n)return alert('User Name ထည့်ပါ');await db.settings.put({key:'user_name',value:n});uname=n;closeSheet();render()}
 async function chgName(){
-  if($('#un_pw').value!==String(await getSet('reset_password')))return alert('Password မှားယွင်းနေပါသည်');
+  if(!(await verifyPin($('#un_pw').value)))return alert('Password မှားယွင်းနေပါသည်');
   const n=$('#un_new').value.trim();if(!n)return alert('User Name ထည့်ပါ');
   await db.settings.put({key:'user_name',value:n});uname=n;$('#un_pw').value='';alert('User Name ပြောင်းပြီးပါပြီ');render();
 }
 function nav(){
-  $('#nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
   $('#hd').textContent=tab==='home'?'အဝယ်တော်'+(uname?' '+uname:''):(TABS.find(t=>t[0]===tab)||[0,0,tab==='all'?'ထုတ်ငွေအားလုံး စာရင်းရှင်းတမ်း':'ဆက်တင်'])[2];
 }
 
@@ -567,7 +774,7 @@ function advCard(a){
 }
 async function vHome(){
   const d=await data(),open=d.A.filter(a=>a.status!=='Settled');
-  return await bkBanner()+cards(d)+`<button class="add blue" onclick="advForm()">+ စာရင်းအသစ်ထည့်ရန်</button><h3>သုံးနေဆဲ ထုတ်ငွေများ</h3>`+(open.length?open.map(advCard).join(''):'<div class="card muted">သုံးနေဆဲ စာရင်း မရှိသေးပါ။</div>');
+  return await bkBanner()+cards(d)+'<p class="muted" style="margin:-4px 0 12px">သုံးငွေ စုစုပေါင်းတွင် ထုတ်ငွေနှင့် ချိတ်ဆက်ထားသည့်/မထားသည့် သုံးငွေအားလုံး ပါဝင်ပါသည်။ လက်ကျန်ငွေ = ထုတ်ငွေ − သုံးငွေ − ပြန်အပ်ငွေ</p>'+`<button class="add blue" onclick="advForm()">+ စာရင်းအသစ်ထည့်ရန်</button><h3>သုံးနေဆဲ ထုတ်ငွေများ</h3>`+(open.length?open.map(advCard).join(''):'<div class="card muted">သုံးနေဆဲ စာရင်း မရှိသေးပါ။</div>');
 }
 
 /* --- expense form --- */
@@ -638,7 +845,7 @@ async function vExp(){
 /* --- FAB (no refund entry) --- */
 function fabUpdate(){
   const f=$('#fab');if(!f)return;
-  if(!['home','adv','exp'].includes(tab)||!$('#sheet').hidden){f.innerHTML='';return}
+  if(!['home','adv','exp'].includes(tab)||!$('#sheet').hidden||drwLk){f.innerHTML='';return}
   const dial=tab==='home'&&fabOpen;
   f.innerHTML=(dial?`<div class="fbk" onclick="fabToggle()"></div><div class="fmenu">`+[['advForm','💵','ထုတ်ငွေ ထည့်ရန်','#EFF6FF','#1D4ED8'],['expForm','🛒','သုံးငွေ ထည့်ရန်','#FFF7ED','#C2410C']].map(([fn,i,n,bg,c])=>`<button style="background:${bg};color:${c}" onclick="fabGo('${fn}')">${i} ${n}</button>`).join('')+`</div>`:'')+`<button class="fb${dial?' open':''}" onclick="fabClick()" aria-label="စာရင်းအသစ်ထည့်ရန်">+</button>`;
 }
@@ -647,11 +854,11 @@ function fabClick(){if(tab==='home')fabToggle();else({adv:advForm,exp:expForm})[
 /* --- Settings --- */
 async function vSet(){
   const last=await getSet('last_backup_date');
-  return `<div class="card"><h3 style="margin-top:0">👤 User Name</h3><label>User Name</label><input id="un_new" value="${esc(uname)}"><label>Reset Password</label><input type="password" id="un_pw" placeholder="ပြောင်းရန် Password လိုအပ်သည်"><div style="height:12px"></div><button class="btn amber" onclick="chgName()">✏️ ပြောင်းမည်</button></div>`+await ddMgr()+
+  return `<div class="card"><h3 style="margin-top:0">👤 User Name</h3><label>User Name</label><input id="un_new" value="${esc(uname)}"><label>PIN</label><input type="password" id="un_pw" inputmode="numeric" placeholder="ပြောင်းရန် PIN လိုအပ်သည်"><div style="height:12px"></div><button class="btn amber" onclick="chgName()">✏️ ပြောင်းမည်</button></div>`+await ddMgr()+await prMgr()+
   `<div class="card"><h3 style="margin-top:0">💾 Backup နှင့် ပြန်သွင်းရန်</h3><p class="muted">နောက်ဆုံး Backup - ${last?new Date(last).toLocaleDateString('en-GB'):'မရှိသေးပါ'}</p>
   <button class="btn blue" onclick="doBackup()">💾 Backup သိမ်းဆည်းရန်</button>
   <label class="btn gray" style="display:flex;align-items:center;justify-content:center;cursor:pointer">📥 Backup ပြန်သွင်းရန်<input type="file" accept=".json,application/json" hidden onchange="doRestore(this)"></label></div>
-  <div class="card"><h3 style="margin-top:0">🔑 Reset Password ပြောင်းရန်</h3><label>လက်ရှိ Password</label><input type="password" id="cp_old"><label>Password အသစ်</label><input type="password" id="cp_new"><div style="height:12px"></div><button class="btn amber" onclick="chgPw()">🔑 ပြောင်းမည်</button></div>
+  <div class="card"><h3 style="margin-top:0">🔑 PIN ပြောင်းရန် (Change PIN)</h3><label>လက်ရှိ PIN</label><input type="password" id="cp_old" inputmode="numeric"><label>PIN အသစ်</label><input type="password" id="cp_new" inputmode="numeric"><div style="height:12px"></div><button class="btn amber" onclick="chgPw()">🔑 ပြောင်းမည်</button><p class="muted">PIN ကို ဖုန်းထဲတွင် SHA-256 hash အဖြစ်သာ သိမ်းထားပါသည်။ Offline app ဖြစ်သောကြောင့် ဤသည်မှာ မတော်တဆ ဖျက်မိခြင်းကို ကာကွယ်သော "soft lock" သာဖြစ်ပြီး server လုံခြုံရေး မဟုတ်ပါ။ PIN မေ့သွားလျှင် Backup ဖိုင်ကို ပြန်သွင်းပါ (Backup ထဲက PIN ကို ပြန်သုံးပါမည်)။</p></div>
   <div class="card"><h3 style="margin-top:0;color:var(--red)">⚠️ Data အားလုံးဖျက်ရန်</h3><button class="btn red" onclick="resetForm()">🗑 Data အားလုံးဖျက်ရန် (Reset)</button></div>`;
 }
 
@@ -673,14 +880,14 @@ async function doRestore(inp){
   const f=inp.files[0];inp.value='';if(!f)return;let j;
   try{j=JSON.parse(await f.text());if(!j.tables||!j.tables.advances)throw 0}catch(e){return alert('Backup ဖိုင် မမှန်ကန်ပါ')}
   if(!confirm('လက်ရှိ Data အားလုံးကို Backup ဖိုင်ထဲက Data ဖြင့် အစားထိုးပါမည်။ ဆက်လုပ်ရန် သေချာပါသလား?'))return;
-  const T=j.tables,pw=await db.settings.get('reset_password'),un=await db.settings.get('user_name'),blob=u=>u?fetch(u).then(x=>x.blob()):null;
+  const T=j.tables,ph=await db.settings.get('pin_hash'),lg=(j.tables.settings||[]).find(x=>x.key==='reset_password'),lgH=lg?await sha256(PINSALT+String(lg.value)):null,un=await db.settings.get('user_name'),blob=u=>u?fetch(u).then(x=>x.blob()):null;
   const adv2=await Promise.all(T.advances.map(async r=>({...r,slip_image:await blob(r.slip_image)})));
   const ex2=await Promise.all((T.expenses||[]).map(async r=>({...r,voucher_image:await blob(r.voucher_image)})));
   await db.transaction('rw',db.tables,async()=>{
     for(const t of db.tables)await t.clear();
     await db.advances.bulkPut(adv2);await db.expenses.bulkPut(ex2);await db.expense_items.bulkPut(T.expense_items||[]);await db.settings.bulkPut(T.settings||[]);
     for(const r of (T.refunds||[]))await db.expenses.add(legacyRef(r));
-    if(!(await db.settings.get('reset_password')))await db.settings.put(pw||{key:'reset_password',value:'2027'});
+    await db.settings.delete('reset_password');if(lgH)await db.settings.put({key:'pin_hash',value:lgH});else if(!(await db.settings.get('pin_hash'))&&ph)await db.settings.put(ph);
     if(!(await db.settings.get('user_name'))&&un)await db.settings.put(un);
   });
   await db.settings.bulkDelete(['ai_key','ai_provider','ai_model','ai_base']);
@@ -732,9 +939,9 @@ const ivNote=(t,c)=>{const m=$('#inv_out');if(!m)return;const x=IVT[c]||IVT.blue
 function rcHTML(){
   const W=inv.w===58?384:576,{L,total,qty,paid}=ivTot(),diff=r2(paid-total),s=inv.shop,ln=(c,t)=>t?`<div class="c ${c}">${esc(t)}</div>`:'';
   const cb=on=>`<span class="cbx">${on?'<i></i>':''}</span>`;
-  let bal='';
+  let bal='',wm=0;
   if(total>0){
-    if(Math.abs(diff)<0.005)bal='<div class="c" style="margin:8px 0"><span class="paid">Paid</span></div>';
+    if(Math.abs(diff)<0.005)wm=1;
     else if(diff<0)bal=`<div class="rr tot"><span>ကျန်ငွေ</span><span>${num(-diff)}</span></div>`;
     else bal=`<div class="rr tot"><span>ပြန်အမ်းငွေ</span><span>${num(diff)}</span></div><div class="rr"><span>ပြန်အမ်းငွေ ပေးပြီးပါပြီ</span><b>${cb(inv.given)} ${inv.given?'ပေးပြီး':'မပေးရသေး'}</b></div>`;
   }
@@ -742,7 +949,7 @@ function rcHTML(){
 <div class="rr"><span>Invoice No.</span><b>${esc(inv.no)}</b></div><div class="rr"><span>ရက်စွဲ / အချိန်</span><span>${esc((inv.dt||'').replace('T',' '))}</span></div><hr>
 ${L.map((i,n)=>`<div class="it"><div><b>${n+1}.</b> ${esc(i.name)}</div><div class="rr"><span>${num(i.qty)}${i.unit?' '+esc(i.unit):''} × ${num(i.rate)}</span><b>${num(r2((+i.qty||0)*(+i.rate||0)))}</b></div></div>`).join('')||'<div class="c">—</div>'}<hr>
 <div class="rr"><span>စုစုပေါင်း ပစ္စည်း</span><span>${L.length} မျိုး (${num(qty)})</span></div><div class="rr tot"><span>စုစုပေါင်း ကျသင့်ငွေ</span><span>${num(total)}</span></div><hr>
-<div class="rr"><span>ငွေပေးချေမှုနည်းလမ်း</span><span>${esc(inv.pm)}</span></div><div class="rr"><span>ငွေပေးချေမှု အချိန်</span><span>${esc((inv.pdt||'').replace('T',' '))}</span></div><div class="rr"><span>ငွေပေးချေမှုပမာဏ</span><b>${num(paid)}</b></div>${bal}</div>`;
+<div class="rr"><span>ငွေပေးချေမှုနည်းလမ်း</span><span>${esc(inv.pm)}</span></div><div class="rr"><span>ငွေပေးချေမှု အချိန်</span><span>${esc((inv.pdt||'').replace('T',' '))}</span></div><div class="rr"><span>ငွေပေးချေမှုပမာဏ</span><b>${num(paid)}</b></div>${bal}${wm?`<div class="wm" style="font-size:${Math.round(W*0.3)}px">Paid</div>`:''}</div>`;
 }
 function ivPv(){
   const pv=$('#inv_pv'),w=$('#inv_pvw');if(!pv||!inv)return;
@@ -781,8 +988,8 @@ async function ivSaveShop(){await db.settings.put({key:'shop_profile',value:{...
 async function ivSeq(){const m=/(\d+)\s*$/.exec(inv.no||'');if(m){const n=+m[1];if(n>(+(await getSet('inv_seq'))||0))await db.settings.put({key:'inv_seq',value:n})}}
 
 async function invOpen(pre){
-  pre=pre||{};const sp=await getSet('shop_profile')||{},seq=+(await getSet('inv_seq'))||0,now=nowLocal(),pms=await ddGet('pay_method');
-  inv={no:'INV-'+String(seq+1).padStart(4,'0'),dt:now,items:[{name:'',qty:'',rate:'',unit:''}],pm:'Cash',pdt:now,paid:'',given:false,w:58,...pre,shop:{logo:sp.logo||'',name:pre.shopName||sp.name||'',desc:sp.desc||'',addr:sp.addr||'',phone:sp.phone||''}};
+  pre=pre||{};await prLoad();const sp=await getSet('shop_profile')||{},seq=+(await getSet('inv_seq'))||0,now=nowLocal(),pms=await ddGet('pay_method');
+  inv={no:'INV-'+String(seq+1).padStart(4,'0'),dt:now,items:[{name:'',qty:'',rate:'',unit:''}],pm:'Cash',pdt:now,paid:'',given:false,w:(prRec()?prRec().paper:58),...pre,shop:{logo:sp.logo||'',name:pre.shopName||sp.name||'',desc:sp.desc||'',addr:sp.addr||'',phone:sp.phone||''}};
   const s=inv.shop;
   sheet('ဘောင်ချာထုတ်စက်',`<div class="card"><h3 style="margin-top:0">🏪 ဆိုင်အချက်အလက်</h3><div id="inv_logo"></div>
   <label class="btn gray" style="display:flex;align-items:center;justify-content:center;cursor:pointer">🖼 ဆိုင် Logo ထည့်ရန်<input type="file" accept="image/*" hidden onchange="ivLogo(this)"></label>
@@ -798,7 +1005,8 @@ async function invOpen(pre){
   <label>ငွေပေးချေမှုပမာဏ</label><input class="big" type="number" inputmode="decimal" id="iv_paid" data-iv="paid" placeholder="0" value="${esc(inv.paid)}">
   <button class="btn gray" style="margin-top:8px" onclick="ivPaidAll()">ကျသင့်ငွေအတိုင်း ထည့်ရန်</button><div id="inv_bal" style="margin:8px 0"></div>
   <div id="inv_given" style="display:none"><label class="chk"><input type="checkbox" onchange="inv.given=this.checked;ivPv()"> ပြန်အမ်းငွေ ပေးပြီးပါပြီ</label></div></div>
-  <h3>🧾 Receipt Preview</h3><div class="pills" id="inv_w"><button type="button" class="pill on" data-w="58" onclick="ivW(58)">58mm</button><button type="button" class="pill" data-w="80" onclick="ivW(80)">80mm</button></div>
+  <h3>🧾 Receipt Preview</h3><div class="pills" id="inv_w"><button type="button" class="pill${inv.w===58?' on':''}" data-w="58" onclick="ivW(58)">58mm</button><button type="button" class="pill${inv.w===80?' on':''}" data-w="80" onclick="ivW(80)">80mm</button></div>
+  <label>ပရင်တာ (Bluetooth)</label><select id="iv_pr" onchange="ivPr(this.value)"><option value="">— ပရင်တာအသစ် ရွေးမည် —</option>${PRL.map(p=>`<option value="${esc(p.id)}"${p.id===prSel?' selected':''}>${esc(p.name)} (${p.paper}mm)</option>`).join('')}</select><div class="foot"><button type="button" class="tg" onclick="testPrint(prRec(),ivNote)">🧪 Test Print</button></div>${navigator.bluetooth?'':'<p class="muted">iPhone / iPad: <b>ပုံအဖြစ်သိမ်းရန် / Share</b> ကို အသုံးပြုပါ။</p>'}
   <div id="inv_pvw" style="overflow:hidden;margin:12px 0;border:1px solid #E5E7EB;border-radius:8px;background:#fff"><div id="inv_pv"></div></div>
   <button class="btn blue" onclick="ivImage()">🖼 ပုံအဖြစ်သိမ်းရန် / Share</button><button class="btn gray" onclick="ivPrint()">🖨 Print ထုတ်ရန်</button><button class="btn gray" onclick="ivBT()">📶 Bluetooth Print</button><div id="inv_out"></div>
   <button class="btn gray" onclick="closeSheet()">ပိတ်မည်</button>`);
@@ -810,20 +1018,20 @@ async function invFromExp(id){
 }
 
 /* Output: image / print / Bluetooth */
-async function rcCanvas(scale){
+async function rcCanvas(scale,html){
   const pl=pauseLock();busy('ဘောင်ချာ ပြုလုပ်နေပါသည်...');let c;
   try{
-    c=document.createElement('div');c.style.cssText='position:absolute;left:0;top:0;z-index:1;background:#fff';c.innerHTML=rcHTML();document.body.appendChild(c);
+    c=document.createElement('div');c.style.cssText='position:absolute;left:0;top:0;z-index:1;background:#fff';c.innerHTML=html||rcHTML();document.body.appendChild(c);
     await document.fonts.load('16px Pyidaungsu');await document.fonts.ready;await Promise.all([...c.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
     return await html2canvas(c.firstElementChild,{scale,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0});
   }finally{if(c)c.remove();busy();resumeLock(pl)}
 }
-async function ivImage(){
+async function ivImage(pre){
   if(!window.html2canvas)return alert('ပုံပြုလုပ်ရန် အင်တာနက်ဖြင့် အက်ပ်ကို တစ်ကြိမ် ဖွင့်ပေးပါ');
   try{
     await ivSeq();const cv=await rcCanvas(3),blob=await new Promise(r=>cv.toBlob(r,'image/png'));
     inv.file=new File([blob],'invoice_'+String(inv.no).replace(/[^\w-]+/g,'')+'.png',{type:'image/png'});
-    $('#inv_out').innerHTML=`<div class="card"><img src="${URL.createObjectURL(blob)}" style="width:100%;border:1px solid #E5E7EB"><div class="row ex" style="margin-top:10px">${navigator.canShare&&navigator.canShare({files:[inv.file]})?'<button class="btn blue" onclick="ivShare()">📤 Share</button>':''}<button class="btn green" onclick="ivDl()">⬇️ ဒေါင်းလုဒ်</button></div></div>`;
+    $('#inv_out').innerHTML=(pre||'')+`<div class="card"><img src="${URL.createObjectURL(blob)}" style="width:100%;border:1px solid #E5E7EB"><div class="row ex" style="margin-top:10px">${navigator.canShare&&navigator.canShare({files:[inv.file]})?'<button class="btn blue" onclick="ivShare()">📤 Share</button>':''}<button class="btn green" onclick="ivDl()">⬇️ ဒေါင်းလုဒ်</button></div></div>`;
   }catch(e){ivNote('ပုံပြုလုပ်၍ မရပါ - '+esc(e.message),'red')}
 }
 async function ivShare(){try{await navigator.share({files:[inv.file],title:inv.no})}catch(e){}}
@@ -835,29 +1043,13 @@ async function ivPrint(){
   const pl=pauseLock();try{window.print()}finally{st.remove();resumeLock(pl);p.innerHTML=''}
 }
 const BT_SVC=['000018f0-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','0000ffe0-0000-1000-8000-00805f9b34fb','0000ff00-0000-1000-8000-00805f9b34fb','0000fee7-0000-1000-8000-00805f9b34fb'];
-async function btConnect(){
-  if(btC&&btC.service.device.gatt.connected)return btC;
-  const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BT_SVC}),srv=await dev.gatt.connect();
-  for(const s of await srv.getPrimaryServices())for(const c of await s.getCharacteristics())if(c.properties.write||c.properties.writeWithoutResponse)return btC=c;
-  throw new Error('Printer ကို မတွေ့ပါ');
-}
 function escRaster(cv){
   const W=cv.width,H=cv.height,bw=Math.ceil(W/8),d=cv.getContext('2d').getImageData(0,0,W,H).data,o=[0x1B,0x40];
   for(let y0=0;y0<H;y0+=255){
     const h=Math.min(255,H-y0);o.push(0x1D,0x76,0x30,0x00,bw&255,bw>>8,h&255,h>>8);
-    for(let y=y0;y<y0+h;y++)for(let bx=0;bx<bw;bx++){let b=0;for(let k=0;k<8;k++){const x=bx*8+k;if(x<W){const i=(y*W+x)*4;if(d[i+3]>0&&0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]<150)b|=0x80>>k}}o.push(b)}
+    for(let y=y0;y<y0+h;y++)for(let bx=0;bx<bw;bx++){let b=0;for(let k=0;k<8;k++){const x=bx*8+k;if(x<W){const i=(y*W+x)*4;if(d[i+3]>0){const lm=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2],rd=d[i]-d[i+1]>40&&d[i]>150;if(lm<150||(rd&&(x&1)===0&&(y&1)===0))b|=0x80>>k}}}o.push(b)}
   }
   o.push(0x1B,0x64,4);return new Uint8Array(o);
-}
-async function ivBT(){
-  if(!navigator.bluetooth)return ivNote('ℹ️ iPhone / iPad ရှိ Safari တွင် Web Bluetooth ကို မထောက်ပံ့ပါ။ <b>ပုံအဖြစ်သိမ်းရန် / Share</b> ကိုနှိပ်ပြီး ပရင်တာ၏ app (ဥပမာ RawBT) မှ ပရင့်ထုတ်ပါ။','amber');
-  if(!window.html2canvas)return alert('ပြုလုပ်ရန် အင်တာနက်ဖြင့် အက်ပ်ကို တစ်ကြိမ် ဖွင့်ပေးပါ');
-  try{
-    const ch=await btConnect();ivNote('⏳ Printer သို့ ပို့နေပါသည်...','blue');await ivSeq();
-    const bytes=escRaster(await rcCanvas(1)),wr=ch.properties.writeWithoutResponse?ch.writeValueWithoutResponse.bind(ch):ch.writeValue.bind(ch);
-    for(let i=0;i<bytes.length;i+=100){await wr(bytes.slice(i,i+100));await new Promise(r=>setTimeout(r,15))}
-    ivNote('✅ Printer သို့ ပို့ပြီးပါပြီ','green');
-  }catch(e){btC=null;ivNote('❌ Bluetooth Print မအောင်မြင်ပါ - '+esc(e.message),'red')}
 }
 
 
